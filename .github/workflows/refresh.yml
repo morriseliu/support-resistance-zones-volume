@@ -1,21 +1,16 @@
 name: Daily refresh (volume variant)
 
 # Auto-refresh for the A-shares-only support/resistance volume-variant
-# site. Liu's requirement: fresh data every morning with no manual click.
+# site. Liu's requirement: fresh data every evening with no manual click.
 # Cron (Beijing = UTC+8):
-#   primary 22:20 UTC Sun-Thu = 06:20 CST Mon-Fri
-#   backup  22:50 UTC Sun-Thu = 06:50 CST Mon-Fri
-# Both slots land between 06:00 and 07:00 Beijing on trading days, after
-# the previous trading day's bars are final. Minutes 20/50 (not 0):
-# GitHub's schedule trigger is best-effort and the top of the hour is the
-# busiest slot; runs there get delayed for hours or dropped with no
-# record. The backup re-scans 30 minutes later, so a dropped or
-# source-lagged first run is corrected the same morning.
-# Evening slot 10:00 UTC Mon-Fri = 18:00 CST (added 2026-11-29 at Liu's
-# request): same-day refresh after the A-share close (15:00 Beijing),
-# so the fresh list is reviewable in the evening instead of only the
-# next morning. The scanner decides the benchmark from the data, so
-# the evening run picks up today's bars; the morning slots stay.
+#   evening 10:00 UTC Mon-Fri = 18:00 CST
+# The 18:00 run lands after the A-share close (15:00 Beijing), so the
+# fresh list is reviewable in the evening. Morning slots were removed
+# 2026-11-29 at Liu's request: only the evening refresh runs. Minutes:
+# GitHub's schedule trigger is best-effort and the top of the hour is
+# the busiest slot; runs there get delayed for hours or dropped with
+# no record. 10:00 UTC is 1h after the hour, and the scanner decides
+# the benchmark from the data.
 # The scanner decides the latest trading day itself (--auto-date: the
 # benchmark is sh600519's last Sina bar, decided by the data). On a
 # market holiday the last bar is the previous trading day: the run
@@ -25,8 +20,6 @@ name: Daily refresh (volume variant)
 # fails, nothing is committed, and the old snapshot stays live.
 on:
   schedule:
-    - cron: "20 22 * * 0-4"
-    - cron: "50 22 * * 0-4"
     - cron: "0 10 * * 1-5"
   workflow_dispatch:
 
