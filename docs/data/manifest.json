@@ -1,0 +1,23 @@
+{
+  "snapshot_date_a": "2026-11-27",
+  "generated_at": "2026-11-29T09:21:26.546706Z",
+  "a_universe": 1898,
+  "a_success": 1858,
+  "a_success_rate": 0.9789,
+  "support_danger_count": 345,
+  "resistance_danger_count": 554,
+  "expansion_count": 66,
+  "contraction_count": 5,
+  "volume_rule": {
+    "window": 20,
+    "expansion_min": 1.5,
+    "contraction_max": 0.7,
+    "spec": "SPEC_FROZEN_VARIANT_20261129.md sec.3"
+  },
+  "validation": {
+    "status": "PASS",
+    "checked_at": "2026-11-29T09:21:04.017201Z",
+    "details": "success rate: A 0.979; variant lists: expansion 66, contraction 5, both subsets of support danger 345",
+    "failures": []
+  }
+}
