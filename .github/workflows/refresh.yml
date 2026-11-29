@@ -11,6 +11,11 @@ name: Daily refresh (volume variant)
 # busiest slot; runs there get delayed for hours or dropped with no
 # record. The backup re-scans 30 minutes later, so a dropped or
 # source-lagged first run is corrected the same morning.
+# Evening slot 10:00 UTC Mon-Fri = 18:00 CST (added 2026-11-29 at Liu's
+# request): same-day refresh after the A-share close (15:00 Beijing),
+# so the fresh list is reviewable in the evening instead of only the
+# next morning. The scanner decides the benchmark from the data, so
+# the evening run picks up today's bars; the morning slots stay.
 # The scanner decides the latest trading day itself (--auto-date: the
 # benchmark is sh600519's last Sina bar, decided by the data). On a
 # market holiday the last bar is the previous trading day: the run
@@ -22,6 +27,7 @@ on:
   schedule:
     - cron: "20 22 * * 0-4"
     - cron: "50 22 * * 0-4"
+    - cron: "0 10 * * 1-5"
   workflow_dispatch:
 
 permissions:
