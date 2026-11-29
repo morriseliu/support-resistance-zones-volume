@@ -1,6 +1,6 @@
 {
   "snapshot_date_a": "2026-11-27",
-  "generated_at": "2026-11-29T09:21:26.546706Z",
+  "generated_at": "2026-11-29T11:20:41.364717Z",
   "a_universe": 1898,
   "a_success": 1858,
   "a_success_rate": 0.9789,
@@ -16,7 +16,7 @@
   },
   "validation": {
     "status": "PASS",
-    "checked_at": "2026-11-29T09:21:04.017201Z",
+    "checked_at": "2026-11-29T11:20:37.493365Z",
     "details": "success rate: A 0.979; variant lists: expansion 66, contraction 5, both subsets of support danger 345",
     "failures": []
   }
