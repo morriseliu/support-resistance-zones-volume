@@ -1,0 +1,296 @@
+/* 支撑压力区扫描 · 量能变体 - 纯静态只读站。快照信息每次都加时间戳取最新；扫描文件用快照发布时间做缓存键，同一份快照不再重复下载，换快照才重新取。不写任何数据，不调用任何写接口。*/
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+let DATA = [];
+let MANIFEST = null;
+let curTab = "expansion";
+let curDanger = "support";
+let selected = null;
+let lastRowKey = null;
+
+function findVisibleRow(key) {
+  if (!key) return null;
+  return $("listRows") ? $("listRows").querySelector('tr[data-key="' + key + '"]') : null;
+}
+
+function bust(url) {
+  const sep = url.includes("?") ? "&" : "?";
+  return url + sep + "t=" + Date.now();
+}
+
+function fmtPct(x) {
+  if (x === null || x === undefined) return "—";
+  return (x * 100).toFixed(2) + "%";
+}
+
+function fmtRatio(x) {
+  if (x === null || x === undefined) return "—";
+  return Number(x).toFixed(2);
+}
+
+function zoneText(z) {
+  if (!z) return "";
+  const dates = z.touches.map((t) => t.date).join(" / ");
+  let s = z.lo.toFixed(2) + " – " + z.hi.toFixed(2) + " · " + z.n_touches + " 次 · " + dates;
+  if (z.flipped) s += '<span class="tag flip">翻转</span>';
+  if (z.crossed_edge) s += '<span class="tag">已穿区沿</span>';
+  if (z.weekly_same_price) s += '<span class="tag wk">日周同价</span>';
+  return '<div class="zone">' + s + "</div>";
+}
+
+function tradingDaysBetween(fromDate, toDate) {
+  // 仅按周一至周五计（不含节假日，属近似口径，见代码注释）；用于过期提示。
+  let n = 0;
+  const d = new Date(fromDate + "T00:00:00");
+  const end = new Date(toDate + "T00:00:00");
+  while (d < end) {
+    d.setDate(d.getDate() + 1);
+    const w = d.getDay();
+    if (w !== 0 && w !== 6) n++;
+  }
+  return n;
+}
+
+function renderBanner() {
+  const el = $("banner");
+  if (!MANIFEST) {
+    el.className = "banner stale";
+    el.innerHTML = "<b>快照未发布。</b>暂无已核验的扫描快照数据。";
+    return;
+  }
+  const m = MANIFEST;
+  const today = new Date();
+  const todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  const snapDate = m.snapshot_date_a || "";
+  const age = snapDate ? tradingDaysBetween(snapDate, todayStr) : 999;
+  const stale = age > 2;
+  el.className = "banner" + (stale ? " stale" : "");
+  const val = m.validation || {};
+  const valText = val.status === "PASS"
+    ? '<span class="ok">校验通过</span>'
+    : '<span class="bad">校验：' + (val.status || "未知") + "</span>";
+  const vr = m.volume_rule || {};
+  el.innerHTML =
+    "快照日期：A 股 " + (snapDate || "—") +
+    "<br>生成时间：" + (m.generated_at || "—") + "（UTC）" +
+    "<br>校验状态：" + valText + (val.checked_at ? " · 校验时间：" + val.checked_at : "") +
+    (val.details ? " · " + val.details : "") +
+    "<br>成功取数：A 股 " + (m.a_success ?? "—") + "/" + (m.a_universe ?? "—") +
+    "<br>量能规则：窗口 " + (vr.window ?? "—") + " 日 · 放量 R ≥ " + (vr.expansion_min ?? "—") + " · 缩量 R ≤ " + (vr.contraction_max ?? "—") +
+    (stale ? '<br><b class="bad">过期提示：快照已超过 2 个交易日未更新（快照日 ' + snapDate + "，距今约 " + age + " 个交易日），请以最新快照发布为准，旧数据不得当作新数据使用。</b>" : "");
+}
+
+function allZones(r) {
+  return (r.supports || []).concat(r.resistances || [], r.flipped_supports || [], r.flipped_resistances || []);
+}
+
+function tabFilter(tab, danger) {
+  // 三个名单的取数口径，与发布时校验的口径一致（变体名单是支撑危险名单的子集）。
+  if (danger === "resistance") return tab === "original" ? "in_resistance_danger" : null;
+  if (tab === "expansion") return "in_expansion_list";
+  if (tab === "contraction") return "in_contraction_list";
+  return "in_support_danger";
+}
+
+function renderSummary() {
+  const all = DATA || [];
+  const ns = all.filter((r) => r.in_support_danger).length;
+  const nr = all.filter((r) => r.in_resistance_danger).length;
+  const ne = all.filter((r) => r.in_expansion_list).length;
+  const nc = all.filter((r) => r.in_contraction_list).length;
+  const nns = all.filter((r) => r.in_support_danger && r.is_new_danger).length;
+  const nnr = all.filter((r) => r.in_resistance_danger && r.is_new_danger).length;
+  const nne = all.filter((r) => r.in_expansion_list && r.is_new_danger).length;
+  const nnc = all.filter((r) => r.in_contraction_list && r.is_new_danger).length;
+  const tabName = curTab === "expansion" ? "放量变体" : curTab === "contraction" ? "缩量变体" : "原版危险区";
+  const curCount = curTab === "expansion" ? ne : curTab === "contraction" ? nc : ns;
+  const curNew = curTab === "expansion" ? nne : curTab === "contraction" ? nnc : nns;
+  $("tabSummary").innerHTML = "当前：" + tabName + "支撑危险区 <b>" + curCount + "</b> 只（新增 <b>" + curNew + "</b> 只） · 原版支撑危险区 <b>" + ns + "</b> 只（新增 <b>" + nns + "</b> 只） · 原版压力危险区 <b>" + nr + "</b> 只（新增 <b>" + nnr + "</b> 只）";
+}
+
+function renderList() {
+  renderSummary();
+  const key = tabFilter(curTab, curDanger);
+  if (!key) {
+    $("listRows").innerHTML = '<tr><td colspan="5">本变体只过滤支撑名单，不另设压力名单。压力危险区请看「原版危险区」。</td></tr>';
+    return;
+  }
+  const distKey = curDanger === "support" ? "nearest_support_distance" : "nearest_resistance_distance";
+  const rows = DATA.filter((r) => r[key]);
+  rows.sort((a, b) => (a[distKey] ?? 9) - (b[distKey] ?? 9));
+  $("listRows").innerHTML = rows.map((r) => {
+    const zones = curDanger === "support"
+      ? (r.supports || []).concat(r.flipped_supports || [])
+      : (r.resistances || []).concat(r.flipped_resistances || []);
+    const near = zones.filter((z) => z.distance <= 0.03).map(zoneText).join("");
+    return '<tr class="clickable" data-key="A:' + r.symbol + '"><td><b>' + r.symbol + "</b>" + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "<br>" + (r.name || "") + "（A 股）</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + near + "</td><td>" + fmtPct(r[distKey]) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>";
+  }).join("") || '<tr><td colspan="5">暂无进入该名单的票。</td></tr>';
+  document.querySelectorAll("#listRows tr").forEach((tr) => {
+    tr.addEventListener("click", () => showDetail(tr.getAttribute("data-key")));
+  });
+}
+
+function drawChart(canvas, kl, rec) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 56, padR = 10, padT = 14, padB = 22;
+  const volH = 70, priceH = H - volH - padT - padB;
+  const n = kl.date.length;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) { lo = Math.min(lo, kl.low[i]); hi = Math.max(hi, kl.high[i]); }
+  const zones = allZones(rec);
+  zones.forEach((z) => { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); });
+  const span = (hi - lo) || 1;
+  lo -= span * 0.04; hi += span * 0.04;
+  const px = (i) => padL + (i / Math.max(n - 1, 1)) * (W - padL - padR);
+  const py = (v) => padT + ((hi - v) / (hi - lo)) * priceH;
+  const cw = Math.max(1, (W - padL - padR) / n * 0.7);
+  // 区色带：支撑蓝、压力/翻转橙、第二道及更远支撑灰虚线
+  const supList = (rec.supports || []).slice();
+  const resList = (rec.resistances || []).concat(rec.flipped_resistances || []);
+  const flipSup = rec.flipped_supports || [];
+  function band(z, color, fill, dashed, label) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(padL, py(z.hi), W - padL - padR, py(z.lo) - py(z.hi));
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.beginPath(); ctx.moveTo(padL, py(z.hi)); ctx.lineTo(W - padR, py(z.hi)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, py(z.lo)); ctx.lineTo(W - padR, py(z.lo)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = color; ctx.font = "12px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(label, padL + 4, Math.max(py(z.hi) - 4, 12));
+  }
+  supList.forEach((z, i) => {
+    if (i === 0) band(z, "#2563eb", "rgba(37,99,235,0.12)", false,
+      "支撑 " + z.lo.toFixed(2) + "–" + z.hi.toFixed(2) + " · " + z.n_touches + "次 · " + z.first_touch + "～" + z.last_touch);
+    else band(z, "#6b7280", "rgba(107,114,128,0.08)", true,
+      "支撑 " + z.lo.toFixed(2) + "–" + z.hi.toFixed(2) + " · " + z.n_touches + "次");
+  });
+  flipSup.forEach((z) => band(z, "#d97706", "rgba(217,119,6,0.10)", false,
+    "翻转支撑 " + z.lo.toFixed(2) + "–" + z.hi.toFixed(2) + " · " + z.n_touches + "次"));
+  resList.forEach((z) => band(z, "#d97706", "rgba(217,119,6,0.12)", false,
+    (z.flipped ? "翻转压力 " : "压力 ") + z.lo.toFixed(2) + "–" + z.hi.toFixed(2) + " · " + z.n_touches + "次 · " + z.first_touch + "～" + z.last_touch));
+  // K 线
+  for (let i = 0; i < n; i++) {
+    const up = kl.close[i] >= kl.open[i];
+    const c = up ? "#e05252" : "#2ca06a";
+    ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px(i), py(kl.high[i])); ctx.lineTo(px(i), py(kl.low[i])); ctx.stroke();
+    const y1 = py(Math.max(kl.open[i], kl.close[i])), y2 = py(Math.min(kl.open[i], kl.close[i]));
+    ctx.fillRect(px(i) - cw / 2, y1, cw, Math.max(1, y2 - y1));
+  }
+  // 价格轴
+  for (let k = 0; k <= 4; k++) {
+    const v = lo + ((hi - lo) * k) / 4;
+    ctx.fillStyle = "#4b5563"; ctx.font = "11px sans-serif"; ctx.textAlign = "left";
+    ctx.strokeStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(padL, py(v)); ctx.lineTo(W - padR, py(v)); ctx.stroke();
+  }
+  // 成交量
+  const vTop = padT + priceH + 8, vBot = H - padB;
+  let vmax = 0; for (let i = 0; i < n; i++) vmax = Math.max(vmax, kl.volume[i] || 0);
+  for (let i = 0; i < n; i++) {
+    const up = kl.close[i] >= kl.open[i];
+    ctx.fillStyle = up ? "#e05252" : "#2ca06a";
+    const h = vmax ? ((kl.volume[i] || 0) / vmax) * (vBot - vTop) : 0;
+    ctx.fillRect(px(i) - cw / 2, vBot - h, cw, h);
+  }
+  ctx.fillStyle = "#4b5563"; ctx.fillText("成交量", 4, vTop + 10);
+  // 日期轴
+  ctx.fillStyle = "#4b5563"; ctx.textAlign = "center";
+  const step = Math.max(1, Math.floor(n / 6));
+  for (let i = 0; i < n; i += step) ctx.fillText(kl.date[i].slice(0, 7), px(i), H - 6);
+}
+
+async function showDetail(key) {
+  const [, symbol] = key.split(":");
+  const rec = DATA.find((r) => r.symbol === symbol);
+  if (!rec) return;
+  selected = rec;
+  lastRowKey = key;
+  $("detail").style.display = "block";
+  $("detailTitle").textContent = rec.symbol + " " + (rec.name || "") + "（A 股）";
+  $("detailMeta").textContent = "收盘价 " + (rec.close === null ? "数据未取到" : rec.close.toFixed(2) + " 元") + " · R 值 " + fmtRatio(rec.volume_ratio) + " · 快照日 " + (MANIFEST ? MANIFEST.snapshot_date_a : "—");
+  // 图在列表上方：先立刻把图滚到视野顶部，K 线画好后再滚一次（不平滑滚动，避免被拉到页面底部）。
+  $("detail").scrollIntoView({ behavior: "auto", block: "start" });
+  // 取 K 线失败时显示真实原因（HTTP 状态 / 网络错误），并重试一次；再失败就明说，不留空白图。
+  let kl = null;
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2 && !kl; attempt++) {
+    try {
+      const url = bust("data/kline/a/" + symbol + ".json");
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("HTTP " + resp.status + "（" + url.split("?")[0] + "）");
+      kl = await resp.json();
+    } catch (e) {
+      lastErr = e;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
+    }
+  }
+  if (!kl) {
+    $("detailMeta").textContent += " · K 线数据未取到：" + (lastErr ? lastErr.message : "未知错误") + "。请把页面关掉重新打开再试一次。";
+    return;
+  }
+  try {
+    drawChart($("chart"), kl, rec);
+  } catch (e) {
+    $("detailMeta").textContent += " · 画图失败：" + e.message + "。";
+    return;
+  }
+  $("detail").scrollIntoView({ behavior: "auto", block: "start" });
+}
+
+let DATA_VER = "";
+
+// 取数失败时重试一次（手机网络抖动常见），并报出真实原因，不笼统说“检查网络”。
+async function fetchJSON(url, label) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return await resp.json();
+    } catch (e) {
+      lastErr = e;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
+    }
+  }
+  throw new Error(label + "取不到（" + (lastErr ? lastErr.message : "未知错误") + "）");
+}
+
+async function loadAll() {
+  const m = await fetchJSON(bust("data/manifest.json"), "快照信息");
+  MANIFEST = m;
+  // 快照换了就先清空旧数据：没取到的市场宁可显示为空，也不能把旧快照的数据顶着新日期显示。
+  const ver = m.generated_at ? encodeURIComponent(m.generated_at) : encodeURIComponent(m.snapshot_date_a || "");
+  if (ver !== DATA_VER) { DATA = []; DATA_VER = ver; }
+  DATA = await fetchJSON("data/a_scan.json?v=" + ver, "A 股数据");
+  renderBanner(); renderList();
+}
+
+document.querySelectorAll("#mainTabs button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#mainTabs button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); curTab = b.getAttribute("data-tab");
+    $("detail").style.display = "none"; selected = null; lastRowKey = null;
+    renderList();
+  });
+});
+$("closeDetail").addEventListener("click", () => {
+  $("detail").style.display = "none"; selected = null;
+  // 回到刚才点的那一行（居中并短暂高亮），不留在页面最上面，不用重新往下滑。
+  const tr = findVisibleRow(lastRowKey);
+  if (tr) {
+    tr.scrollIntoView({ behavior: "auto", block: "center" });
+    tr.classList.add("returned");
+    setTimeout(() => tr.classList.remove("returned"), 1600);
+  }
+});
+document.querySelectorAll("#dangerTabs button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#dangerTabs button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); curDanger = b.getAttribute("data-danger"); renderList();
+  });
+});
+loadAll().catch((e) => { renderBanner(); if (e && e.message) $("loadError").textContent = "初次取数失败：" + e.message + "。请把页面关掉重新打开再试一次。"; });
