@@ -6,6 +6,7 @@ let DATA = [];
 let MANIFEST = null;
 let curTab = "expansion";
 let curDanger = "support";
+let curSupKind = "all";
 let selected = null;
 let lastRowKey = null;
 
@@ -93,6 +94,13 @@ function tabFilter(tab, danger) {
   return "in_support_danger";
 }
 
+// 支撑名单分两类（2026-11-30 用户要求）：完好支撑 = 名单里没有翻转区；
+// 翻转支撑 = 名单里含有翻转区（同时有完好区的也归在翻转支撑里）。两类互不重叠，
+// 只数相加等于当前名单总数。完好区按新规则计：跌破区下沿的完好区不算。
+function hasFlippedSupport(r) {
+  return (r.flipped_supports || []).some((z) => z.distance <= 0.03);
+}
+
 function renderSummary() {
   const all = DATA || [];
   const ns = all.filter((r) => r.in_support_danger).length;
@@ -113,11 +121,25 @@ function renderList() {
   renderSummary();
   const key = tabFilter(curTab, curDanger);
   if (!key) {
+    $("supKindTabs").style.display = "none";
     $("listRows").innerHTML = '<tr><td colspan="5">本变体只过滤支撑名单，不另设压力名单。压力危险区请看「原版危险区」。</td></tr>';
     return;
   }
+  // 分类子选项只在支撑名单视图下显示；压力视图下隐藏。
+  $("supKindTabs").style.display = curDanger === "support" ? "flex" : "none";
   const distKey = curDanger === "support" ? "nearest_support_distance" : "nearest_resistance_distance";
-  const rows = DATA.filter((r) => r[key]);
+  let rows = DATA.filter((r) => r[key]);
+  if (curDanger === "support") {
+    const nFlip = rows.filter((r) => hasFlippedSupport(r)).length;
+    const nIntact = rows.length - nFlip;
+    document.querySelectorAll("#supKindTabs button").forEach((b) => {
+      const k = b.getAttribute("data-kind");
+      b.textContent = k === "all" ? "全部（" + rows.length + "）" : k === "intact" ? "完好支撑（" + nIntact + "）" : "翻转支撑（" + nFlip + "）";
+      b.classList.toggle("on", k === curSupKind);
+    });
+    if (curSupKind === "intact") rows = rows.filter((r) => !hasFlippedSupport(r));
+    if (curSupKind === "flipped") rows = rows.filter((r) => hasFlippedSupport(r));
+  }
   rows.sort((a, b) => (a[distKey] ?? 9) - (b[distKey] ?? 9));
   $("listRows").innerHTML = rows.map((r) => {
     const zones = curDanger === "support"
@@ -291,6 +313,11 @@ document.querySelectorAll("#dangerTabs button").forEach((b) => {
   b.addEventListener("click", () => {
     document.querySelectorAll("#dangerTabs button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on"); curDanger = b.getAttribute("data-danger"); renderList();
+  });
+});
+document.querySelectorAll("#supKindTabs button").forEach((b) => {
+  b.addEventListener("click", () => {
+    curSupKind = b.getAttribute("data-kind"); renderList();
   });
 });
 loadAll().catch((e) => { renderBanner(); if (e && e.message) $("loadError").textContent = "初次取数失败：" + e.message + "。请把页面关掉重新打开再试一次。"; });
