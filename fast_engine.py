@@ -310,7 +310,11 @@ def danger_flags(high, low, close):
     nearest_support_distance, nearest_resistance_distance) for the window
     ending at the last bar, mirroring build_record's flag logic."""
     supports, resistances, fs, fr, _ = analyze_window(high, low, close)
-    sup_all = supports + fs
+    # Rule change 2026-11-30 (same predicate as scan_a.build_record):
+    # crossed-below intact support zones do not count toward danger.
+    sup_all = [z for z in supports + fs
+               if not (z.get("dir") == "S"
+                       and z.get("position") == "crossed_below")]
     res_all = resistances + fr
 
     def nearest(zones):
