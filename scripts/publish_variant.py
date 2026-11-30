@@ -132,6 +132,7 @@ def main():
         "a_universe": am.get("universe_count"),
         "a_success": am.get("success"),
         "a_success_rate": val.get("success_rate_a"),
+        "hold_validation_version": am.get("hold_validation_version"),
         "support_danger_count": am.get("support_danger_count"),
         "resistance_danger_count": am.get("resistance_danger_count"),
         "expansion_count": am.get("expansion_count"),
