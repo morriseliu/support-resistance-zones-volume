@@ -1,25 +1,24 @@
 {
+  "snapshot_date_a": "2026-11-30",
+  "generated_at": "2026-11-30T23:07:15.575809Z",
+  "a_universe": 1899,
   "a_success": 1859,
   "a_success_rate": 0.9789,
-  "a_universe": 1899,
-  "contraction_count": 2,
-  "expansion_count": 37,
-  "generated_at": "2026-11-30T14:23:43.941907Z",
-  "resistance_danger_count": 581,
-  "rule_change": "2026-11-30: crossed-below intact support zones (position crossed_below) no longer count toward support danger or nearest support distance; see RULE_CHANGE_20261130.md. 2026-11-30 evening: flipped support zones must pass hold validation (at least one genuine retest hold after the flip, last event a hold) to count toward support danger; see HOLD_VALIDATION_20261130.md",
-  "snapshot_date_a": "2026-11-30",
+  "hold_validation_version": 1,
   "support_danger_count": 152,
-  "validation": {
-    "status": "PASS",
-    "checked_at": "2026-11-30T14:23:42.973163Z",
-    "details": "success rate: A 0.979; variant lists: expansion 37, contraction 2, both subsets of support danger 152",
-    "failures": []
-  },
+  "resistance_danger_count": 581,
+  "expansion_count": 37,
+  "contraction_count": 2,
   "volume_rule": {
     "window": 20,
     "expansion_min": 1.5,
     "contraction_max": 0.7,
     "spec": "SPEC_FROZEN_VARIANT_20261129.md sec.3"
   },
-  "hold_validation_version": 1
+  "validation": {
+    "status": "PASS",
+    "checked_at": "2026-11-30T23:07:12.770271Z",
+    "details": "success rate: A 0.979; variant lists: expansion 37, contraction 2, both subsets of support danger 152",
+    "failures": []
+  }
 }
