@@ -1,14 +1,14 @@
 {
-  "snapshot_date_a": "2026-12-02",
-  "generated_at": "2026-12-02T07:34:12.280790Z",
-  "a_universe": 1900,
-  "a_success": 1860,
+  "snapshot_date_a": "2026-12-03",
+  "generated_at": "2026-12-03T10:51:17.782434Z",
+  "a_universe": 1899,
+  "a_success": 1859,
   "a_success_rate": 0.9789,
   "hold_validation_version": 1,
-  "support_danger_count": 217,
-  "resistance_danger_count": 585,
-  "expansion_count": 15,
-  "contraction_count": 48,
+  "support_danger_count": 236,
+  "resistance_danger_count": 554,
+  "expansion_count": 8,
+  "contraction_count": 97,
   "volume_rule": {
     "window": 20,
     "expansion_min": 1.5,
@@ -17,8 +17,8 @@
   },
   "validation": {
     "status": "PASS",
-    "checked_at": "2026-12-02T07:34:09.611941Z",
-    "details": "success rate: A 0.979; variant lists: expansion 15, contraction 48, both subsets of support danger 217",
+    "checked_at": "2026-12-03T10:51:15.163183Z",
+    "details": "success rate: A 0.979; variant lists: expansion 8, contraction 97, both subsets of support danger 236",
     "failures": []
   }
 }
