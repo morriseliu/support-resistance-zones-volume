@@ -1020,7 +1020,7 @@
     "volume_ratio": 1.8387,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600011",
@@ -3812,7 +3812,7 @@
     "volume_ratio": 0.9249,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600030",
@@ -7924,7 +7924,7 @@
     "volume_ratio": 2.1257,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600064",
@@ -11700,7 +11700,7 @@
     "volume_ratio": 0.7011,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600111",
@@ -14093,7 +14093,7 @@
     "volume_ratio": 1.1617,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600132",
@@ -15272,7 +15272,7 @@
     "volume_ratio": 0.8973,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600151",
@@ -15532,7 +15532,7 @@
     "volume_ratio": 0.8111,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600153",
@@ -17875,7 +17875,7 @@
     "volume_ratio": 1.0164,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600186",
@@ -22190,7 +22190,7 @@
     "volume_ratio": 0.6275,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600267",
@@ -23542,7 +23542,7 @@
     "volume_ratio": 1.1448,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600285",
@@ -23963,7 +23963,7 @@
     "volume_ratio": 1.3302,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600295",
@@ -24638,7 +24638,7 @@
     "volume_ratio": 1.8527,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600299",
@@ -26614,7 +26614,7 @@
     "volume_ratio": 1.5924,
     "in_expansion_list": true,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600323",
@@ -27502,7 +27502,7 @@
     "volume_ratio": 0.9516,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600331",
@@ -28902,7 +28902,7 @@
     "volume_ratio": 0.7366,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600346",
@@ -32682,7 +32682,7 @@
     "volume_ratio": 2.3507,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600380",
@@ -33436,7 +33436,7 @@
     "volume_ratio": 0.8155,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600391",
@@ -37319,7 +37319,7 @@
     "volume_ratio": 0.878,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600435",
@@ -37728,7 +37728,7 @@
     "volume_ratio": 1.6066,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600438",
@@ -42141,7 +42141,7 @@
     "volume_ratio": 1.4651,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600501",
@@ -42313,7 +42313,7 @@
     "volume_ratio": 0.4762,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600508",
@@ -43788,7 +43788,7 @@
     "volume_ratio": 0.6909,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600522",
@@ -45363,7 +45363,7 @@
     "volume_ratio": 1.4525,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600546",
@@ -46508,7 +46508,7 @@
     "volume_ratio": 0.796,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600552",
@@ -48926,7 +48926,7 @@
     "volume_ratio": 1.0365,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600583",
@@ -49182,7 +49182,7 @@
     "volume_ratio": 1.8693,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600584",
@@ -49639,7 +49639,7 @@
     "volume_ratio": 1.7519,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600587",
@@ -50317,7 +50317,7 @@
     "volume_ratio": 0.9385,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600590",
@@ -50711,7 +50711,7 @@
     "volume_ratio": 0.5009,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600596",
@@ -51552,7 +51552,7 @@
     "volume_ratio": 2.4186,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600601",
@@ -52013,7 +52013,7 @@
     "volume_ratio": 0.9217,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600610",
@@ -52988,7 +52988,7 @@
     "volume_ratio": 1.1385,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600621",
@@ -55841,7 +55841,7 @@
     "volume_ratio": 0.7136,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600660",
@@ -56130,7 +56130,7 @@
     "volume_ratio": 1.1025,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600663",
@@ -56813,7 +56813,7 @@
     "volume_ratio": 0.5834,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600674",
@@ -57815,7 +57815,7 @@
     "volume_ratio": 1.1605,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600693",
@@ -58961,7 +58961,7 @@
     "volume_ratio": 0.5592,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600702",
@@ -59177,7 +59177,7 @@
     "volume_ratio": 2.4124,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600703",
@@ -59465,7 +59465,7 @@
     "volume_ratio": 0.7909,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600710",
@@ -60149,7 +60149,7 @@
     "volume_ratio": 0.6858,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600718",
@@ -62101,7 +62101,7 @@
     "volume_ratio": 0.5057,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600746",
@@ -63837,7 +63837,7 @@
     "volume_ratio": 1.0366,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600763",
@@ -65375,7 +65375,7 @@
     "volume_ratio": 1.028,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600779",
@@ -69004,7 +69004,7 @@
     "volume_ratio": 3.2625,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600845",
@@ -70309,7 +70309,7 @@
     "volume_ratio": 1.0376,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600861",
@@ -78454,7 +78454,7 @@
     "volume_ratio": 0.6008,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600941",
@@ -80446,7 +80446,7 @@
     "volume_ratio": 0.7809,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600971",
@@ -80908,7 +80908,7 @@
     "volume_ratio": 0.7145,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "600983",
@@ -86453,7 +86453,7 @@
     "volume_ratio": 1.1211,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601058",
@@ -95138,7 +95138,7 @@
     "volume_ratio": 0.5725,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601200",
@@ -96800,7 +96800,7 @@
     "volume_ratio": 0.9607,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601233",
@@ -99680,7 +99680,7 @@
     "volume_ratio": 0.8625,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601360",
@@ -99896,7 +99896,7 @@
     "volume_ratio": 1.4898,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601369",
@@ -103657,7 +103657,7 @@
     "volume_ratio": 0.6102,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601607",
@@ -107827,7 +107827,7 @@
     "volume_ratio": 0.6631,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601727",
@@ -111519,7 +111519,7 @@
     "volume_ratio": 0.5683,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601865",
@@ -115271,7 +115271,7 @@
     "volume_ratio": 1.3333,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601919",
@@ -115904,7 +115904,7 @@
     "volume_ratio": 1.0657,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "601939",
@@ -119124,7 +119124,7 @@
     "volume_ratio": 0.7542,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603002",
@@ -122314,7 +122314,7 @@
     "volume_ratio": 1.7286,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603040",
@@ -123673,7 +123673,7 @@
     "volume_ratio": 1.4098,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603057",
@@ -124145,7 +124145,7 @@
     "volume_ratio": 0.8161,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603063",
@@ -125777,7 +125777,7 @@
     "volume_ratio": 0.9771,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603087",
@@ -126836,7 +126836,7 @@
     "volume_ratio": 0.8435,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603100",
@@ -127376,7 +127376,7 @@
     "volume_ratio": 0.4737,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603112",
@@ -129690,7 +129690,7 @@
     "volume_ratio": 1.6076,
     "in_expansion_list": true,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603132",
@@ -130760,7 +130760,7 @@
     "volume_ratio": 1.3304,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603163",
@@ -131804,7 +131804,7 @@
     "volume_ratio": 0.6353,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603175",
@@ -133046,7 +133046,7 @@
     "volume_ratio": 1.3805,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603194",
@@ -136798,7 +136798,7 @@
     "volume_ratio": 0.7736,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603229",
@@ -141215,7 +141215,7 @@
     "volume_ratio": 0.8407,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603297",
@@ -141554,7 +141554,7 @@
     "volume_ratio": 0.9107,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603298",
@@ -142061,7 +142061,7 @@
     "volume_ratio": 0.9189,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603301",
@@ -142367,7 +142367,7 @@
     "volume_ratio": 0.8065,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603303",
@@ -143967,7 +143967,7 @@
     "volume_ratio": 1.4064,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603319",
@@ -145218,7 +145218,7 @@
     "volume_ratio": 0.5092,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603338",
@@ -147531,7 +147531,7 @@
     "volume_ratio": 1.9489,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603376",
@@ -151807,7 +151807,7 @@
     "volume_ratio": 1.4194,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603505",
@@ -152646,7 +152646,7 @@
     "volume_ratio": 1.0432,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603517",
@@ -155065,7 +155065,7 @@
     "volume_ratio": 2.4547,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603587",
@@ -161861,7 +161861,7 @@
     "volume_ratio": 0.9236,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603690",
@@ -163355,7 +163355,7 @@
     "volume_ratio": 2.1714,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603712",
@@ -163575,7 +163575,7 @@
     "volume_ratio": 0.6587,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603713",
@@ -163782,7 +163782,7 @@
     "volume_ratio": 1.0669,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603728",
@@ -164750,7 +164750,7 @@
     "volume_ratio": 1.8633,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603738",
@@ -166152,7 +166152,7 @@
     "volume_ratio": 0.6159,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603800",
@@ -166852,7 +166852,7 @@
     "volume_ratio": 0.6113,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603816",
@@ -167191,7 +167191,7 @@
     "volume_ratio": 1.8284,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603823",
@@ -168875,7 +168875,7 @@
     "volume_ratio": 0.7196,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603868",
@@ -169165,7 +169165,7 @@
     "volume_ratio": 1.7405,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603871",
@@ -171101,7 +171101,7 @@
     "volume_ratio": 1.289,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603888",
@@ -171247,7 +171247,7 @@
     "volume_ratio": 0.5982,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603889",
@@ -174297,7 +174297,7 @@
     "volume_ratio": 0.8765,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603938",
@@ -175877,7 +175877,7 @@
     "volume_ratio": 0.7367,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603985",
@@ -178084,7 +178084,7 @@
     "volume_ratio": 0.8819,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "603997",
@@ -178724,7 +178724,7 @@
     "volume_ratio": 0.607,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605007",
@@ -181023,7 +181023,7 @@
     "volume_ratio": 2.3935,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605099",
@@ -182583,7 +182583,7 @@
     "volume_ratio": 1.3594,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605133",
@@ -183355,7 +183355,7 @@
     "volume_ratio": 1.0524,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605179",
@@ -184643,7 +184643,7 @@
     "volume_ratio": 0.6293,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605255",
@@ -188961,7 +188961,7 @@
     "volume_ratio": 2.4656,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605507",
@@ -189709,7 +189709,7 @@
     "volume_ratio": 0.9748,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "605599",
@@ -190665,7 +190665,7 @@
     "volume_ratio": 0.8432,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000019",
@@ -192796,7 +192796,7 @@
     "volume_ratio": 3.8967,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000039",
@@ -199645,7 +199645,7 @@
     "volume_ratio": 0.897,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000498",
@@ -200361,7 +200361,7 @@
     "volume_ratio": 1.2318,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000513",
@@ -201857,7 +201857,7 @@
     "volume_ratio": 0.8789,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000537",
@@ -203901,7 +203901,7 @@
     "volume_ratio": 0.6647,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000561",
@@ -208430,7 +208430,7 @@
     "volume_ratio": 1.0024,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000657",
@@ -209774,7 +209774,7 @@
     "volume_ratio": 0.5576,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000680",
@@ -213488,7 +213488,7 @@
     "volume_ratio": 0.5987,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000728",
@@ -221838,7 +221838,7 @@
     "volume_ratio": 0.798,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000860",
@@ -222177,7 +222177,7 @@
     "volume_ratio": 2.4809,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000869",
@@ -223690,7 +223690,7 @@
     "volume_ratio": 0.4715,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000888",
@@ -225492,7 +225492,7 @@
     "volume_ratio": 0.8752,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000913",
@@ -228787,7 +228787,7 @@
     "volume_ratio": 0.8965,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000963",
@@ -230515,7 +230515,7 @@
     "volume_ratio": 0.9019,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000977",
@@ -231535,7 +231535,7 @@
     "volume_ratio": 0.9811,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "000989",
@@ -234030,7 +234030,7 @@
     "volume_ratio": 0.3008,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "001267",
@@ -239129,7 +239129,7 @@
     "volume_ratio": 0.7042,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "001359",
@@ -240529,7 +240529,7 @@
     "volume_ratio": 0.5891,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "001696",
@@ -243548,7 +243548,7 @@
     "volume_ratio": 0.4331,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002011",
@@ -245552,7 +245552,7 @@
     "volume_ratio": 1.0848,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002028",
@@ -249519,7 +249519,7 @@
     "volume_ratio": 0.7312,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002064",
@@ -250758,7 +250758,7 @@
     "volume_ratio": 1.2973,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002078",
@@ -254190,7 +254190,7 @@
     "volume_ratio": 0.7231,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002120",
@@ -256111,7 +256111,7 @@
     "volume_ratio": 0.8331,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002139",
@@ -256345,7 +256345,7 @@
     "volume_ratio": 0.579,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002140",
@@ -256549,7 +256549,7 @@
     "volume_ratio": 0.906,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002142",
@@ -257154,7 +257154,7 @@
     "volume_ratio": 0.5201,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002150",
@@ -257782,7 +257782,7 @@
     "volume_ratio": 0.9808,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002152",
@@ -258233,7 +258233,7 @@
     "volume_ratio": 0.8409,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002155",
@@ -259654,7 +259654,7 @@
     "volume_ratio": 0.7314,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002169",
@@ -259835,7 +259835,7 @@
     "volume_ratio": 0.7995,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002170",
@@ -262467,7 +262467,7 @@
     "volume_ratio": 1.5096,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002192",
@@ -266832,7 +266832,7 @@
     "volume_ratio": 0.6564,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002241",
@@ -267671,7 +267671,7 @@
     "volume_ratio": 2.1808,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002245",
@@ -267846,7 +267846,7 @@
     "volume_ratio": 0.6791,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002246",
@@ -269267,7 +269267,7 @@
     "volume_ratio": 0.5756,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002261",
@@ -273185,7 +273185,7 @@
     "volume_ratio": 1.0911,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002292",
@@ -273386,7 +273386,7 @@
     "volume_ratio": 0.4802,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002293",
@@ -274653,7 +274653,7 @@
     "volume_ratio": 1.7038,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002311",
@@ -275682,7 +275682,7 @@
     "volume_ratio": 0.7351,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002318",
@@ -277810,7 +277810,7 @@
     "volume_ratio": 2.2839,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002346",
@@ -279301,7 +279301,7 @@
     "volume_ratio": 0.7174,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002352",
@@ -280831,7 +280831,7 @@
     "volume_ratio": 0.7947,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002368",
@@ -282614,7 +282614,7 @@
     "volume_ratio": 0.6144,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002382",
@@ -284280,7 +284280,7 @@
     "volume_ratio": 0.5265,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002402",
@@ -284492,7 +284492,7 @@
     "volume_ratio": 1.0127,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002405",
@@ -286050,7 +286050,7 @@
     "volume_ratio": 0.7593,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002415",
@@ -288474,7 +288474,7 @@
     "volume_ratio": 1.1117,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002434",
@@ -292224,7 +292224,7 @@
     "volume_ratio": 0.8997,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002466",
@@ -294906,7 +294906,7 @@
     "volume_ratio": 1.3708,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002507",
@@ -296177,7 +296177,7 @@
     "volume_ratio": 0.7533,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002518",
@@ -297202,7 +297202,7 @@
     "volume_ratio": 0.6289,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002533",
@@ -298154,7 +298154,7 @@
     "volume_ratio": 0.8606,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002539",
@@ -298640,7 +298640,7 @@
     "volume_ratio": 1.0403,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002544",
@@ -298848,7 +298848,7 @@
     "volume_ratio": 0.9196,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002545",
@@ -307216,7 +307216,7 @@
     "volume_ratio": 0.6271,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002636",
@@ -307781,7 +307781,7 @@
     "volume_ratio": 0.576,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002643",
@@ -307947,7 +307947,7 @@
     "volume_ratio": 0.9252,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002645",
@@ -312272,7 +312272,7 @@
     "volume_ratio": 0.8019,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002708",
@@ -313007,7 +313007,7 @@
     "volume_ratio": 0.5291,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002714",
@@ -314247,7 +314247,7 @@
     "volume_ratio": 1.4487,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002736",
@@ -315255,7 +315255,7 @@
     "volume_ratio": 0.6275,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002741",
@@ -315543,7 +315543,7 @@
     "volume_ratio": 0.6535,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002745",
@@ -316207,7 +316207,7 @@
     "volume_ratio": 0.5773,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002756",
@@ -318855,7 +318855,7 @@
     "volume_ratio": 1.249,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002810",
@@ -320801,7 +320801,7 @@
     "volume_ratio": 0.7482,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002832",
@@ -321409,7 +321409,7 @@
     "volume_ratio": 0.8945,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002838",
@@ -323932,7 +323932,7 @@
     "volume_ratio": 1.1399,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002881",
@@ -325115,7 +325115,7 @@
     "volume_ratio": 0.6899,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002895",
@@ -327593,7 +327593,7 @@
     "volume_ratio": 1.1631,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002922",
@@ -327883,7 +327883,7 @@
     "volume_ratio": 0.7975,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002925",
@@ -328679,7 +328679,7 @@
     "volume_ratio": 0.4967,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "002931",
@@ -339884,7 +339884,7 @@
     "volume_ratio": 0.797,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300001",
@@ -342519,7 +342519,7 @@
     "volume_ratio": 2.159,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300017",
@@ -344361,7 +344361,7 @@
     "volume_ratio": 1.1159,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300041",
@@ -346724,7 +346724,7 @@
     "volume_ratio": 0.4041,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300065",
@@ -349215,7 +349215,7 @@
     "volume_ratio": 0.6782,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300118",
@@ -349656,7 +349656,7 @@
     "volume_ratio": 0.8234,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300122",
@@ -350016,7 +350016,7 @@
     "volume_ratio": 1.0002,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300124",
@@ -350225,7 +350225,7 @@
     "volume_ratio": 0.829,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300127",
@@ -350433,7 +350433,7 @@
     "volume_ratio": 1.2702,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300129",
@@ -351232,7 +351232,7 @@
     "volume_ratio": 0.4787,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300134",
@@ -351440,7 +351440,7 @@
     "volume_ratio": 0.8669,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300136",
@@ -353094,7 +353094,7 @@
     "volume_ratio": 2.2738,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300151",
@@ -353836,7 +353836,7 @@
     "market": "A",
     "close": 12.96,
     "benchmark_date": "2026-12-07",
-    "market_cap_yi": 135.35,
+    "market_cap_yi": 135.28,
     "currency": "CNY",
     "supports": [
       {
@@ -354987,7 +354987,7 @@
     "volume_ratio": 1.6372,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300188",
@@ -355551,7 +355551,7 @@
     "volume_ratio": 0.5431,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300196",
@@ -357606,7 +357606,7 @@
     "volume_ratio": 1.2535,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300223",
@@ -359706,7 +359706,7 @@
     "volume_ratio": 0.8895,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300253",
@@ -359856,7 +359856,7 @@
     "volume_ratio": 0.9969,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300255",
@@ -360094,7 +360094,7 @@
     "volume_ratio": 0.8676,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300257",
@@ -360897,7 +360897,7 @@
     "volume_ratio": 0.8399,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300274",
@@ -363008,7 +363008,7 @@
     "market": "A",
     "close": 409.6,
     "benchmark_date": "2026-12-07",
-    "market_cap_yi": 4824.72,
+    "market_cap_yi": 4801.56,
     "currency": "CNY",
     "supports": [
       {
@@ -363675,7 +363675,7 @@
     "volume_ratio": 0.8032,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300322",
@@ -364041,7 +364041,7 @@
     "volume_ratio": 0.8151,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300327",
@@ -364803,7 +364803,7 @@
     "volume_ratio": 0.9677,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300337",
@@ -366568,7 +366568,7 @@
     "volume_ratio": 1.4378,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300353",
@@ -368522,7 +368522,7 @@
     "volume_ratio": 0.8607,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300377",
@@ -373156,7 +373156,7 @@
     "volume_ratio": 0.7211,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300436",
@@ -373781,7 +373781,7 @@
     "volume_ratio": 0.6694,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300440",
@@ -376070,7 +376070,7 @@
     "volume_ratio": 1.6433,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300457",
@@ -377242,7 +377242,7 @@
     "volume_ratio": 1.3067,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300469",
@@ -378178,7 +378178,7 @@
     "volume_ratio": 0.8451,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300475",
@@ -378964,7 +378964,7 @@
     "volume_ratio": 0.8063,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300482",
@@ -379981,7 +379981,7 @@
     "volume_ratio": 1.1224,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300488",
@@ -382520,7 +382520,7 @@
     "volume_ratio": 0.6414,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300516",
@@ -385145,7 +385145,7 @@
     "volume_ratio": 1.3684,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300576",
@@ -385820,7 +385820,7 @@
     "volume_ratio": 0.7003,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300592",
@@ -386325,7 +386325,7 @@
     "volume_ratio": 0.8064,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300595",
@@ -386939,7 +386939,7 @@
     "volume_ratio": 0.7062,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300598",
@@ -388771,7 +388771,7 @@
     "volume_ratio": 0.9445,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300623",
@@ -389133,7 +389133,7 @@
     "volume_ratio": 0.4685,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300627",
@@ -389967,7 +389967,7 @@
     "volume_ratio": 1.2981,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300638",
@@ -390976,7 +390976,7 @@
     "volume_ratio": 0.9067,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300660",
@@ -391775,7 +391775,7 @@
     "volume_ratio": 0.789,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300672",
@@ -392231,7 +392231,7 @@
     "volume_ratio": 1.6312,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300676",
@@ -395698,7 +395698,7 @@
     "volume_ratio": 0.5118,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300708",
@@ -396081,7 +396081,7 @@
     "volume_ratio": 0.6453,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300718",
@@ -396331,7 +396331,7 @@
     "volume_ratio": 0.6215,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300720",
@@ -397520,7 +397520,7 @@
     "volume_ratio": 0.8777,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300735",
@@ -398884,7 +398884,7 @@
     "volume_ratio": 0.6707,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300748",
@@ -399941,7 +399941,7 @@
     "volume_ratio": 0.8987,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300759",
@@ -402094,7 +402094,7 @@
     "volume_ratio": 0.7428,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300770",
@@ -404425,7 +404425,7 @@
     "volume_ratio": 0.7167,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300790",
@@ -405371,7 +405371,7 @@
     "volume_ratio": 1.1404,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300814",
@@ -408731,7 +408731,7 @@
     "volume_ratio": 0.802,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300852",
@@ -409000,7 +409000,7 @@
     "volume_ratio": 0.7484,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300855",
@@ -409356,7 +409356,7 @@
     "volume_ratio": 0.7091,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300857",
@@ -411147,7 +411147,7 @@
     "volume_ratio": 0.4979,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300895",
@@ -411773,7 +411773,7 @@
     "volume_ratio": 0.7329,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300903",
@@ -412101,7 +412101,7 @@
     "volume_ratio": 0.8125,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300905",
@@ -414020,7 +414020,7 @@
     "volume_ratio": 0.7181,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300953",
@@ -415016,7 +415016,7 @@
     "volume_ratio": 1.2524,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "300972",
@@ -418340,7 +418340,7 @@
     "volume_ratio": 1.3647,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301015",
@@ -419472,7 +419472,7 @@
     "volume_ratio": 0.7475,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301035",
@@ -420726,7 +420726,7 @@
     "volume_ratio": 3.6109,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301069",
@@ -422589,7 +422589,7 @@
     "volume_ratio": 0.825,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301093",
@@ -423388,7 +423388,7 @@
     "volume_ratio": 1.1631,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301101",
@@ -423723,7 +423723,7 @@
     "volume_ratio": 1.1803,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301109",
@@ -424320,7 +424320,7 @@
     "market": "A",
     "close": 10.04,
     "benchmark_date": "2026-12-07",
-    "market_cap_yi": 67.68,
+    "market_cap_yi": 67.67,
     "currency": "CNY",
     "supports": [],
     "resistances": [
@@ -424779,7 +424779,7 @@
     "volume_ratio": 1.1136,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301132",
@@ -426834,7 +426834,7 @@
     "volume_ratio": 0.633,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301177",
@@ -427288,7 +427288,7 @@
     "volume_ratio": 0.572,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301183",
@@ -427933,7 +427933,7 @@
     "volume_ratio": 1.3068,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301191",
@@ -428308,7 +428308,7 @@
     "volume_ratio": 0.6779,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301200",
@@ -429545,7 +429545,7 @@
     "volume_ratio": 0.6139,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301217",
@@ -430772,7 +430772,7 @@
     "volume_ratio": 0.6458,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301236",
@@ -432426,7 +432426,7 @@
     "volume_ratio": 0.5744,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301263",
@@ -434795,7 +434795,7 @@
     "volume_ratio": 0.7068,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301292",
@@ -437451,7 +437451,7 @@
     "volume_ratio": 1.076,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301321",
@@ -437728,7 +437728,7 @@
     "volume_ratio": 0.6852,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301322",
@@ -438745,7 +438745,7 @@
     "volume_ratio": 0.8997,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301338",
@@ -440739,7 +440739,7 @@
     "volume_ratio": 0.6312,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301369",
@@ -441004,7 +441004,7 @@
     "volume_ratio": 0.9217,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301371",
@@ -441216,7 +441216,7 @@
     "volume_ratio": 2.3971,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301373",
@@ -441816,7 +441816,7 @@
     "volume_ratio": 1.6946,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301377",
@@ -442110,7 +442110,7 @@
     "volume_ratio": 1.6679,
     "in_expansion_list": true,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301381",
@@ -442860,7 +442860,7 @@
     "volume_ratio": 0.8248,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301392",
@@ -447830,7 +447830,7 @@
     "volume_ratio": 0.8589,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301563",
@@ -448355,7 +448355,7 @@
     "volume_ratio": 0.7976,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301569",
@@ -450873,7 +450873,7 @@
     "volume_ratio": 0.9647,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301611",
@@ -452154,7 +452154,7 @@
     "volume_ratio": 0.8778,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301631",
@@ -452442,7 +452442,7 @@
     "volume_ratio": 1.8208,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": true
+    "is_new_danger": false
   },
   {
     "symbol": "301655",
