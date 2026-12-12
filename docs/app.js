@@ -100,8 +100,9 @@ function tabFilter(tab, danger) {
 // 翻转支撑 = 名单里含有翻转区（同时有完好区的也归在翻转支撑里）。两类互不重叠，
 // 只数相加等于当前名单总数。完好区按新规则计：跌破区下沿的完好区不算。
 // 翻转区按托住验证规则计（2026-11-30 用户采纳）：未托住/未验证的翻转区不算。
+// 危险距离口径 2026-12-12 起由 3% 改为 1%（两仓库同改，见 NEAR_PCT_CHANGE_20261212.md）。
 function hasFlippedSupport(r) {
-  return (r.flipped_supports || []).some((z) => z.distance <= 0.03 && z.hold_status !== "invalid" && z.hold_status !== "unverifiable");
+  return (r.flipped_supports || []).some((z) => z.distance <= 0.01 && z.hold_status !== "invalid" && z.hold_status !== "unverifiable");
 }
 
 function renderSummary() {
@@ -148,7 +149,7 @@ function renderList() {
     const zones = curDanger === "support"
       ? (r.supports || []).concat(r.flipped_supports || [])
       : (r.resistances || []).concat(r.flipped_resistances || []);
-    const near = zones.filter((z) => z.distance <= 0.03).map(zoneText).join("");
+    const near = zones.filter((z) => z.distance <= 0.01).map(zoneText).join("");
     return '<tr class="clickable" data-key="A:' + r.symbol + '"><td><b>' + r.symbol + "</b>" + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "<br>" + (r.name || "") + "（A 股）</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + near + "</td><td>" + fmtPct(r[distKey]) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>";
   }).join("") || '<tr><td colspan="5">暂无进入该名单的票。</td></tr>';
   document.querySelectorAll("#listRows tr").forEach((tr) => {
