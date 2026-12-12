@@ -171,12 +171,13 @@ function renderTab() {
   else renderList();
 }
 
-/* 历史回顾：每天收盘后发布的量能变体名单存档（2026-12-10 起，仅 A 股）。
+/* 历史回顾：每天收盘后发布的量能变体名单存档（2026-12-01 起，仅 A 股；每条带 flipped 完好/翻转分类）。
    数据文件 data/volume_lists.json 由每晚归档任务从线上快照汇总生成，点进本视图时才取。*/
 let HISTORY = null;
 const _histNow = new Date();
 let histYear = _histNow.getFullYear(), histMonth = _histNow.getMonth();
 let histDate = null;
+let histExpKind = "all", histConKind = "all";
 
 function histDateStr(y, m, d) {
   return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
@@ -221,13 +222,35 @@ function renderCalendar() {
   $("calGrid").querySelectorAll("button.calDay").forEach((btn) => {
     btn.addEventListener("click", () => {
       histDate = btn.getAttribute("data-date");
+      histExpKind = "all"; histConKind = "all";
       renderCalendar(); renderHistoryLists();
     });
   });
 }
 
 function historyRows(items) {
-  return items.map((r) => '<tr><td><b>' + r.symbol + "</b><br>" + (r.name || "") + "</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + fmtPct(r.nearest_support_distance) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>").join("");
+  return items.map((r) => '<tr><td><b>' + r.symbol + "</b>" + (r.flipped === true ? ' <span class="tag flip">翻转</span>' : "") + "<br>" + (r.name || "") + "</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + fmtPct(r.nearest_support_distance) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>").join("");
+}
+
+function histKindCounts(items) {
+  const f = items.filter((r) => r.flipped === true).length;
+  return { all: items.length, intact: items.length - f, flipped: f };
+}
+function histKindFilter(items, kind) {
+  if (kind === "intact") return items.filter((r) => r.flipped !== true);
+  if (kind === "flipped") return items.filter((r) => r.flipped === true);
+  return items;
+}
+function renderHistKindTabs(elId, items, cur, onPick) {
+  const counts = histKindCounts(items);
+  const el = $(elId);
+  el.style.display = "flex";
+  el.querySelectorAll("button").forEach((b) => {
+    const k = b.getAttribute("data-kind");
+    b.textContent = k === "all" ? "全部（" + counts.all + "）" : k === "intact" ? "完好支撑（" + counts.intact + "）" : "翻转支撑（" + counts.flipped + "）";
+    b.classList.toggle("on", k === cur);
+    b.onclick = () => onPick(k);
+  });
 }
 
 function renderHistoryLists() {
@@ -237,6 +260,8 @@ function renderHistoryLists() {
     $("historyMeta").textContent = "这天没有名单。";
     $("historyExpansionTitle").textContent = "";
     $("historyContractionTitle").textContent = "";
+    $("histExpKindTabs").style.display = "none";
+    $("histConKindTabs").style.display = "none";
     $("historyExpansionRows").innerHTML = "";
     $("historyContractionRows").innerHTML = "";
     $("historyNote").textContent = "";
@@ -246,8 +271,10 @@ function renderHistoryLists() {
   $("historyMeta").innerHTML = "<b>" + parts[0] + "年" + parts[1] + "月" + parts[2] + "日</b>名单（快照 " + entry.benchmark_date + "，校验 " + (entry.validation_status || "—") + "）· 放量变体 <b>" + entry.expansion.length + "</b> 只 · 缩量变体 <b>" + entry.contraction.length + "</b> 只";
   $("historyExpansionTitle").textContent = "放量变体（" + entry.expansion.length + " 只）";
   $("historyContractionTitle").textContent = "缩量变体（" + entry.contraction.length + " 只）";
-  $("historyExpansionRows").innerHTML = historyRows(entry.expansion);
-  $("historyContractionRows").innerHTML = historyRows(entry.contraction);
+  renderHistKindTabs("histExpKindTabs", entry.expansion, histExpKind, (k) => { histExpKind = k; renderHistoryLists(); });
+  renderHistKindTabs("histConKindTabs", entry.contraction, histConKind, (k) => { histConKind = k; renderHistoryLists(); });
+  $("historyExpansionRows").innerHTML = historyRows(histKindFilter(entry.expansion, histExpKind));
+  $("historyContractionRows").innerHTML = historyRows(histKindFilter(entry.contraction, histConKind));
   $("historyNote").textContent = "R = 当日成交量 / 前 20 日均量；放量 R ≥ 1.5，缩量 R ≤ 0.7。名单为当天收盘后发布的快照口径，只作回顾，不是买卖建议。";
 }
 
