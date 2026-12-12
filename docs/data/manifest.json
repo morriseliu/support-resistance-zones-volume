@@ -1,13 +1,14 @@
 {
   "snapshot_date_a": "2026-12-11",
-  "generated_at": "2026-12-12T15:20:38.559148Z",
+  "generated_at": "2026-12-12T15:51:43.387069Z",
   "a_universe": 1892,
   "a_success": 1853,
   "a_success_rate": 0.9794,
   "hold_validation_version": 1,
   "near_pct": 0.01,
+  "near_pct_resistance": 0.03,
   "support_danger_count": 78,
-  "resistance_danger_count": 180,
+  "resistance_danger_count": 554,
   "expansion_count": 23,
   "contraction_count": 8,
   "volume_rule": {
@@ -18,7 +19,7 @@
   },
   "validation": {
     "status": "PASS",
-    "checked_at": "2026-12-12T15:20:35.165191Z",
+    "checked_at": "2026-12-12T15:51:39.626580Z",
     "details": "success rate: A 0.979; variant lists: expansion 23, contraction 8, both subsets of support danger 78",
     "failures": []
   }
