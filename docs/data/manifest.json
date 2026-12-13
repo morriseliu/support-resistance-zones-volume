@@ -1,6 +1,6 @@
 {
   "snapshot_date_a": "2026-12-11",
-  "generated_at": "2026-12-12T15:51:43.387069Z",
+  "generated_at": "2026-12-13T03:47:59.200533Z",
   "a_universe": 1892,
   "a_success": 1853,
   "a_success_rate": 0.9794,
@@ -19,8 +19,16 @@
   },
   "validation": {
     "status": "PASS",
-    "checked_at": "2026-12-12T15:51:39.626580Z",
-    "details": "success rate: A 0.979; variant lists: expansion 23, contraction 8, both subsets of support danger 78",
+    "checked_at": "2026-12-13T03:47:54.434423Z",
+    "details": "success rate: A 0.979; variant lists: expansion 23, contraction 8, both subsets of support danger 78; success rate: US 0.983; US variant lists: expansion 6, contraction 0, both intact-only subsets of support danger 52",
     "failures": []
-  }
+  },
+  "snapshot_date_us": "2026-12-11",
+  "us_universe": 300,
+  "us_success": 295,
+  "us_success_rate": 0.9833,
+  "us_support_danger_count": 52,
+  "us_resistance_danger_count": 122,
+  "us_expansion_count": 6,
+  "us_contraction_count": 0
 }
