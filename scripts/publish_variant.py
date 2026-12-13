@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """Publish a validated variant snapshot into docs/data/ (Pages source).
 
-A-shares-only mirror of the original repo's scripts/publish_snapshot.py.
+A-shares mirror of the original repo's scripts/publish_snapshot.py, plus
+the US extension (2026-12-13, see US_VOLUME_EXTENSION_20261213.md):
+when refresh_out/us/ holds an annotated US scan + manifest, the US side
+is published too (us_scan.json/csv, kline/us/*.json, US fields merged
+into manifest.json). US variant lists are intact-only by construction
+(scan_variant_us.py sets the flags); the publisher only copies what the
+gate passed. When no US scan is present, behavior is exactly the
+original A-only publish.
+
 Only ever run after scripts/validate_variant.py exits 0. Copies the
 fresh scan JSON/CSV + kline files under stable names and writes the
 combined docs/data/manifest.json that the site banner reads (snapshot
@@ -120,11 +128,37 @@ def main():
     with open(scan / "a" / "a_manifest.json", encoding="utf-8") as f:
         am = json.load(f)
 
+    # US side: both the scan and its manifest must be present, and the
+    # gate must have covered the US side (snapshot_date_us in the
+    # validation result). Anything less refuses the whole publish: a
+    # half-published snapshot must never go live.
+    us_scan_hits = sorted(glob.glob(str(scan / "us" / "us_scan_*.json")))
+    us_manifest_path = scan / "us" / "us_manifest.json"
+    has_us = bool(us_scan_hits) and us_manifest_path.exists()
+    if bool(us_scan_hits) != us_manifest_path.exists():
+        raise SystemExit("refusing to publish: US scan/manifest pair incomplete")
+    if has_us and "snapshot_date_us" not in val:
+        raise SystemExit("refusing to publish: validation did not cover the US side")
+    um = None
+    if has_us:
+        with open(us_manifest_path, encoding="utf-8") as f:
+            um = json.load(f)
+
     n_new_a = annotate_new_danger(a_scan, data / "a_scan.json", data / "a_scan.json")
     for src in glob.glob(str(scan / "a" / "a_scan_*.csv")):
         shutil.copyfile(src, data / "a_scan.csv")
     for src in glob.glob(str(scan / "kline" / "a" / "*.json")):
         normalize_kline(src, data / "kline" / "a" / Path(src).name)
+
+    n_new_us = 0
+    if has_us:
+        (data / "kline" / "us").mkdir(parents=True, exist_ok=True)
+        us_scan = Path(us_scan_hits[0])
+        n_new_us = annotate_new_danger(us_scan, data / "us_scan.json", data / "us_scan.json")
+        for src in glob.glob(str(scan / "us" / "us_scan_*.csv")):
+            shutil.copyfile(src, data / "us_scan.csv")
+        for src in glob.glob(str(scan / "kline" / "us" / "*.json")):
+            normalize_kline(src, data / "kline" / "us" / Path(src).name)
 
     manifest = {
         "snapshot_date_a": am["snapshot_date"],
@@ -134,7 +168,7 @@ def main():
         "a_success_rate": val.get("success_rate_a"),
         "hold_validation_version": am.get("hold_validation_version"),
         "near_pct": am.get("near_pct"),
-    "near_pct_resistance": am.get("near_pct_resistance"),
+        "near_pct_resistance": am.get("near_pct_resistance"),
         "support_danger_count": am.get("support_danger_count"),
         "resistance_danger_count": am.get("resistance_danger_count"),
         "expansion_count": am.get("expansion_count"),
@@ -147,12 +181,27 @@ def main():
             "failures": val.get("failures", []),
         },
     }
+    if has_us:
+        manifest["snapshot_date_us"] = um["snapshot_date"]
+        manifest["us_universe"] = um.get("universe_count")
+        manifest["us_success"] = um.get("success")
+        manifest["us_success_rate"] = val.get("success_rate_us",
+                                              um.get("success_rate"))
+        manifest["us_support_danger_count"] = um.get("support_danger_count")
+        manifest["us_resistance_danger_count"] = um.get("resistance_danger_count")
+        manifest["us_expansion_count"] = um.get("expansion_count")
+        manifest["us_contraction_count"] = um.get("contraction_count")
     with open(data / "manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print("published variant snapshot A %s (new danger: %d; expansion %d, "
           "contraction %d)" % (am["snapshot_date"], n_new_a,
                                am.get("expansion_count"),
                                am.get("contraction_count")))
+    if has_us:
+        print("published variant snapshot US %s (new danger: %d; expansion %d, "
+              "contraction %d, intact-only)" % (um["snapshot_date"], n_new_us,
+                                                um.get("expansion_count"),
+                                                um.get("contraction_count")))
 
 
 if __name__ == "__main__":
