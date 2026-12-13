@@ -1,7 +1,9 @@
 name: Daily refresh (volume variant)
 
-# Auto-refresh for the A-shares-only support/resistance volume-variant
-# site. Liu's requirement: fresh data every evening with no manual click.
+# Auto-refresh for the support/resistance volume-variant site
+# (A-shares + US stocks; US lists are intact-support only, see
+# US_VOLUME_EXTENSION_20261213.md). Liu's requirement: fresh data every
+# evening with no manual click.
 # Cron (Beijing = UTC+8):
 #   evening 10:00 UTC Mon-Fri = 18:00 CST
 # The 18:00 run lands after the A-share close (15:00 Beijing), so the
@@ -10,9 +12,12 @@ name: Daily refresh (volume variant)
 # GitHub's schedule trigger is best-effort and the top of the hour is
 # the busiest slot; runs there get delayed for hours or dropped with
 # no record. 10:00 UTC is 1h after the hour, and the scanner decides
-# the benchmark from the data.
+# the benchmark from the data. The US benchmark comes from META's last
+# Yahoo bar, so the 18:00 run publishes the latest US close (overnight
+# Beijing time); during US trading hours the site keeps showing the
+# previous US close, same as the original repo's evening slot.
 # The scanner decides the latest trading day itself (--auto-date: the
-# benchmark is sh600519's last Sina bar, decided by the data). On a
+# A benchmark is sh600519's last Sina bar, decided by the data). On a
 # market holiday the last bar is the previous trading day: the run
 # re-scans that day and republishes the same benchmark date, never
 # inventing a date or presenting stale data as fresh. The validation
@@ -45,13 +50,20 @@ jobs:
         run: |
           python3 scan_variant.py --auto-date --universe-source tencent_live \
             --out-dir refresh_out/a --kline-dir refresh_out/kline/a
+      - name: Scan US + volume filter (latest trading day, intact only)
+        run: |
+          python3 scan_variant_us.py --auto-date \
+            --out-dir refresh_out/us --kline-dir refresh_out/kline/us
       - name: Validation gate
         id: gate
         run: |
           A_SCAN=$(ls refresh_out/a/a_scan_*.json | head -1)
+          US_SCAN=$(ls refresh_out/us/us_scan_*.json | head -1)
           python3 scripts/validate_variant.py \
             --a-scan "$A_SCAN" \
             --a-manifest refresh_out/a/a_manifest.json \
+            --us-scan "$US_SCAN" \
+            --us-manifest refresh_out/us/us_manifest.json \
             --prev-manifest docs/data/manifest.json \
             --out refresh_out/validation.json
       - name: Publish snapshot (gate passed only)
