@@ -1,14 +1,16 @@
-/* 支撑压力区扫描 · 量能变体 - 纯静态只读站。快照信息每次都加时间戳取最新；扫描文件用快照发布时间做缓存键，同一份快照不再重复下载，换快照才重新取。不写任何数据，不调用任何写接口。*/
+/* 支撑压力区扫描 · 量能变体 - 纯静态只读站。快照信息每次都加时间戳取最新；扫描文件用快照发布时间做缓存键，同一份快照不再重新取，换快照才重新取。不写任何数据，不调用任何写接口。A 股与美股两个市场：美股只做完好支撑的放量 / 缩量分区，不做翻转（见 US_VOLUME_EXTENSION_20261213.md）。*/
 "use strict";
 const $ = (id) => document.getElementById(id);
 
-let DATA = [];
+let DATA = { A: [], US: [] };
 let MANIFEST = null;
+let curMarket = "A";
 let curTab = "expansion";
 let curDanger = "support";
 let curSupKind = "all";
 let selected = null;
 let lastRowKey = null;
+let US_LOAD_ERROR = "";
 
 function findVisibleRow(key) {
   if (!key) return null;
@@ -65,8 +67,10 @@ function renderBanner() {
   const m = MANIFEST;
   const today = new Date();
   const todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-  const snapDate = m.snapshot_date_a || "";
-  const age = snapDate ? tradingDaysBetween(snapDate, todayStr) : 999;
+  const snapA = m.snapshot_date_a || "";
+  const snapUS = m.snapshot_date_us || "";
+  const oldest = [snapA, snapUS].filter(Boolean).sort()[0] || "";
+  const age = oldest ? tradingDaysBetween(oldest, todayStr) : 999;
   const stale = age > 2;
   el.className = "banner" + (stale ? " stale" : "");
   const val = m.validation || {};
@@ -75,13 +79,14 @@ function renderBanner() {
     : '<span class="bad">校验：' + (val.status || "未知") + "</span>";
   const vr = m.volume_rule || {};
   el.innerHTML =
-    "快照日期：A 股 " + (snapDate || "—") +
+    "快照日期：A 股 " + (snapA || "—") + (snapUS ? " · 美股 " + snapUS : "") +
     "<br>生成时间：" + (m.generated_at || "—") + "（UTC）" +
     "<br>校验状态：" + valText + (val.checked_at ? " · 校验时间：" + val.checked_at : "") +
     (val.details ? " · " + val.details : "") +
     "<br>成功取数：A 股 " + (m.a_success ?? "—") + "/" + (m.a_universe ?? "—") +
-    "<br>量能规则：窗口 " + (vr.window ?? "—") + " 日 · 放量 R ≥ " + (vr.expansion_min ?? "—") + " · 缩量 R ≤ " + (vr.contraction_max ?? "—") +
-    (stale ? '<br><b class="bad">过期提示：快照已超过 2 个交易日未更新（快照日 ' + snapDate + "，距今约 " + age + " 个交易日），请以最新快照发布为准，旧数据不得当作新数据使用。</b>" : "");
+    (snapUS ? " · 美股 " + (m.us_success ?? "—") + "/" + (m.us_universe ?? "—") : "") +
+    "<br>量能规则：窗口 " + (vr.window ?? "—") + " 日 · 放量 R ≥ " + (vr.expansion_min ?? "—") + " · 缩量 R ≤ " + (vr.contraction_max ?? "—") + "（美股只做完好支撑）" +
+    (stale ? '<br><b class="bad">过期提示：快照已超过 2 个交易日未更新（最早快照日 ' + oldest + "，距今约 " + age + " 个交易日），请以最新快照发布为准，旧数据不得当作新数据使用。</b>" : "");
 }
 
 function allZones(r) {
@@ -107,7 +112,7 @@ function hasFlippedSupport(r) {
 }
 
 function renderSummary() {
-  const all = DATA || [];
+  const all = DATA[curMarket] || [];
   const ns = all.filter((r) => r.in_support_danger).length;
   const nr = all.filter((r) => r.in_resistance_danger).length;
   const ne = all.filter((r) => r.in_expansion_list).length;
@@ -119,22 +124,34 @@ function renderSummary() {
   const tabName = curTab === "expansion" ? "放量变体" : curTab === "contraction" ? "缩量变体" : "原版危险区";
   const curCount = curTab === "expansion" ? ne : curTab === "contraction" ? nc : ns;
   const curNew = curTab === "expansion" ? nne : curTab === "contraction" ? nnc : nns;
+  if (curMarket === "US") {
+    // 美股名单只含完好支撑（发布时已过滤），翻转不进名单、不分细类。
+    const nIntact = all.filter((r) => r.in_support_danger && !hasFlippedSupport(r)).length;
+    $("tabSummary").innerHTML = "当前美股（只做完好支撑）：<b>" + tabName + "</b> <b>" + curCount + "</b> 只（新增 <b>" + curNew + "</b> 只） · 完好支撑危险区 <b>" + nIntact + "</b> 只 · 放量变体 <b>" + ne + "</b> 只 · 缩量变体 <b>" + nc + "</b> 只" + (US_LOAD_ERROR ? " · " + US_LOAD_ERROR : "");
+    return;
+  }
   $("tabSummary").innerHTML = "当前：" + tabName + "支撑危险区 <b>" + curCount + "</b> 只（新增 <b>" + curNew + "</b> 只） · 原版支撑危险区 <b>" + ns + "</b> 只（新增 <b>" + nns + "</b> 只） · 原版压力危险区 <b>" + nr + "</b> 只（新增 <b>" + nnr + "</b> 只）";
 }
 
 function renderList() {
   renderSummary();
+  // 完好/翻转分类说明只针对 A 股；美股不分细类。
+  $("kindNote").style.display = curMarket === "A" ? "block" : "none";
   const key = tabFilter(curTab, curDanger);
   if (!key) {
     $("supKindTabs").style.display = "none";
     $("listRows").innerHTML = '<tr><td colspan="5">本变体只过滤支撑名单，不另设压力名单。压力危险区请看「原版危险区」。</td></tr>';
     return;
   }
-  // 分类子选项只在支撑名单视图下显示；压力视图下隐藏。
-  $("supKindTabs").style.display = curDanger === "support" ? "flex" : "none";
+  // 分类子选项只在 A 股支撑名单视图下显示；美股不分细类（名单已只含完好支撑）。
+  $("supKindTabs").style.display = (curMarket === "A" && curDanger === "support") ? "flex" : "none";
   const distKey = curDanger === "support" ? "nearest_support_distance" : "nearest_resistance_distance";
-  let rows = DATA.filter((r) => r[key]);
-  if (curDanger === "support") {
+  const marketLabel = curMarket === "A" ? "A 股" : "美股";
+  const ccy = curMarket === "A" ? " 元" : " 美元";
+  let rows = (DATA[curMarket] || []).filter((r) => r[key]);
+  // 美股名单只含完好支撑：发布时已过滤，这里再拦一道，翻转绝不进美股视图。
+  if (curMarket === "US") rows = rows.filter((r) => !hasFlippedSupport(r));
+  if (curMarket === "A" && curDanger === "support") {
     const nFlip = rows.filter((r) => hasFlippedSupport(r)).length;
     const nIntact = rows.length - nFlip;
     document.querySelectorAll("#supKindTabs button").forEach((b) => {
@@ -152,7 +169,7 @@ function renderList() {
       : (r.resistances || []).concat(r.flipped_resistances || []);
     const nearPct = curDanger === "support" ? 0.01 : 0.03;
     const near = zones.filter((z) => z.distance <= nearPct).map(zoneText).join("");
-    return '<tr class="clickable" data-key="A:' + r.symbol + '"><td><b>' + r.symbol + "</b>" + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "<br>" + (r.name || "") + "（A 股）</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + near + "</td><td>" + fmtPct(r[distKey]) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>";
+    return '<tr class="clickable" data-key="' + curMarket + ":" + r.symbol + '"><td><b>' + r.symbol + "</b>" + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "<br>" + (r.name || "") + "（" + marketLabel + "）</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + ccy) + "</td><td>" + near + "</td><td>" + fmtPct(r[distKey]) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>";
   }).join("") || '<tr><td colspan="5">暂无进入该名单的票。</td></tr>';
   document.querySelectorAll("#listRows tr").forEach((tr) => {
     tr.addEventListener("click", () => showDetail(tr.getAttribute("data-key")));
@@ -163,7 +180,8 @@ function renderTab() {
   const isHistory = curTab === "history";
   $("historySection").style.display = isHistory ? "block" : "none";
   $("tabSummary").style.display = isHistory ? "none" : "block";
-  $("dangerTabs").style.display = isHistory ? "none" : "flex";
+  // 支撑 / 压力子视图只在 A 股实时名单下显示；美股只有支撑侧变体名单。
+  $("dangerTabs").style.display = (!isHistory && curMarket === "A") ? "flex" : "none";
   $("supKindTabs").style.display = "none";
   $("liveTableWrap").style.display = isHistory ? "none" : "block";
   $("liveNote").style.display = isHistory ? "none" : "block";
@@ -171,12 +189,12 @@ function renderTab() {
   else renderList();
 }
 
-/* 历史回顾：每天收盘后发布的量能变体名单存档（2026-12-01 起，仅 A 股；每条带 flipped 完好/翻转分类）。
-   数据文件 data/volume_lists.json 由每晚归档任务从线上快照汇总生成，点进本视图时才取。*/
-let HISTORY = null;
+/* 历史回顾：每天收盘后发布的量能变体名单存档（2026-12-01 起；A 股每条带 flipped 完好/翻转分类，美股只存完好支撑）。
+   数据文件 data/volume_lists.json（A 股）与 data/us_volume_lists.json（美股）由每晚归档任务从线上快照汇总生成，点进本视图时才取。*/
+let HISTORY = { A: null, US: null };
+let HIST_DATE = { A: null, US: null };
 const _histNow = new Date();
 let histYear = _histNow.getFullYear(), histMonth = _histNow.getMonth();
-let histDate = null;
 let histExpKind = "all", histConKind = "all";
 
 function histDateStr(y, m, d) {
@@ -184,27 +202,37 @@ function histDateStr(y, m, d) {
 }
 
 async function loadHistory() {
-  if (HISTORY) { renderCalendar(); renderHistoryLists(); return; }
+  if (HISTORY[curMarket]) { syncHistCalendarMonth(); renderCalendar(); renderHistoryLists(); return; }
+  const file = curMarket === "A" ? "data/volume_lists.json" : "data/us_volume_lists.json";
+  const label = curMarket === "A" ? "历史名单" : "美股历史名单";
   $("calHint").textContent = "正在加载历史名单……";
   try {
-    HISTORY = await fetchJSON(bust("data/volume_lists.json"), "历史名单");
+    HISTORY[curMarket] = await fetchJSON(bust(file), label);
   } catch (e) {
-    $("calHint").textContent = "历史名单取不到：" + e.message + "，请稍后重试。";
+    $("calHint").textContent = label + "取不到：" + e.message + "，请稍后重试。";
     throw e;
   }
-  const keys = Object.keys(HISTORY.dates || {}).sort();
-  if (keys.length) {
-    histDate = keys[keys.length - 1];
-    const parts = histDate.split("-").map(Number);
-    histYear = parts[0]; histMonth = parts[1] - 1;
+  const keys = Object.keys(HISTORY[curMarket].dates || {}).sort();
+  if (keys.length && !HIST_DATE[curMarket]) {
+    HIST_DATE[curMarket] = keys[keys.length - 1];
   }
+  syncHistCalendarMonth();
   $("calHint").textContent = "";
   renderCalendar(); renderHistoryLists();
 }
 
+function syncHistCalendarMonth() {
+  const ds = HIST_DATE[curMarket];
+  if (!ds) return;
+  const parts = ds.split("-").map(Number);
+  histYear = parts[0]; histMonth = parts[1] - 1;
+}
+
 function renderCalendar() {
-  if (!HISTORY) return;
-  const dates = HISTORY.dates || {};
+  const histData = HISTORY[curMarket];
+  if (!histData) return;
+  const histDate = HIST_DATE[curMarket];
+  const dates = histData.dates || {};
   $("calMonth").textContent = histYear + "年" + (histMonth + 1) + "月";
   let html = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"].map((w) => '<div class="wd">' + w + "</div>").join("");
   const lead = (new Date(histYear, histMonth, 1).getDay() + 6) % 7;
@@ -221,15 +249,15 @@ function renderCalendar() {
   $("calGrid").innerHTML = html;
   $("calGrid").querySelectorAll("button.calDay").forEach((btn) => {
     btn.addEventListener("click", () => {
-      histDate = btn.getAttribute("data-date");
+      HIST_DATE[curMarket] = btn.getAttribute("data-date");
       histExpKind = "all"; histConKind = "all";
       renderCalendar(); renderHistoryLists();
     });
   });
 }
 
-function historyRows(items) {
-  return items.map((r) => '<tr><td><b>' + r.symbol + "</b>" + (r.flipped === true ? ' <span class="tag flip">翻转</span>' : "") + "<br>" + (r.name || "") + "</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + " 元") + "</td><td>" + fmtPct(r.nearest_support_distance) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>").join("");
+function historyRows(items, ccy) {
+  return items.map((r) => '<tr><td><b>' + r.symbol + "</b>" + (r.flipped === true ? ' <span class="tag flip">翻转</span>' : "") + "<br>" + (r.name || "") + "</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + ccy) + "</td><td>" + fmtPct(r.nearest_support_distance) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>").join("");
 }
 
 function histKindCounts(items) {
@@ -254,8 +282,12 @@ function renderHistKindTabs(elId, items, cur, onPick) {
 }
 
 function renderHistoryLists() {
-  if (!HISTORY) return;
-  const entry = histDate ? HISTORY.dates[histDate] : null;
+  const histData = HISTORY[curMarket];
+  if (!histData) return;
+  const histDate = HIST_DATE[curMarket];
+  const entry = histDate ? histData.dates[histDate] : null;
+  const marketLabel = curMarket === "A" ? "A 股" : "美股";
+  const ccy = curMarket === "A" ? " 元" : " 美元";
   if (!entry) {
     $("historyMeta").textContent = "这天没有名单。";
     $("historyExpansionTitle").textContent = "";
@@ -268,14 +300,22 @@ function renderHistoryLists() {
     return;
   }
   const parts = histDate.split("-").map(Number);
-  $("historyMeta").innerHTML = "<b>" + parts[0] + "年" + parts[1] + "月" + parts[2] + "日</b>名单（快照 " + entry.benchmark_date + "，校验 " + (entry.validation_status || "—") + "）· 放量变体 <b>" + entry.expansion.length + "</b> 只 · 缩量变体 <b>" + entry.contraction.length + "</b> 只";
+  $("historyMeta").innerHTML = "<b>" + parts[0] + "年" + parts[1] + "月" + parts[2] + "日</b>" + marketLabel + "名单（快照 " + entry.benchmark_date + "，校验 " + (entry.validation_status || "—") + "）· 放量变体 <b>" + entry.expansion.length + "</b> 只 · 缩量变体 <b>" + entry.contraction.length + "</b> 只";
   $("historyExpansionTitle").textContent = "放量变体（" + entry.expansion.length + " 只）";
   $("historyContractionTitle").textContent = "缩量变体（" + entry.contraction.length + " 只）";
-  renderHistKindTabs("histExpKindTabs", entry.expansion, histExpKind, (k) => { histExpKind = k; renderHistoryLists(); });
-  renderHistKindTabs("histConKindTabs", entry.contraction, histConKind, (k) => { histConKind = k; renderHistoryLists(); });
-  $("historyExpansionRows").innerHTML = historyRows(histKindFilter(entry.expansion, histExpKind));
-  $("historyContractionRows").innerHTML = historyRows(histKindFilter(entry.contraction, histConKind));
-  $("historyNote").textContent = "R = 当日成交量 / 前 20 日均量；放量 R ≥ 1.5，缩量 R ≤ 0.7。名单为当天收盘后发布的快照口径，只作回顾，不是买卖建议。";
+  if (curMarket === "A") {
+    renderHistKindTabs("histExpKindTabs", entry.expansion, histExpKind, (k) => { histExpKind = k; renderHistoryLists(); });
+    renderHistKindTabs("histConKindTabs", entry.contraction, histConKind, (k) => { histConKind = k; renderHistoryLists(); });
+    $("historyExpansionRows").innerHTML = historyRows(histKindFilter(entry.expansion, histExpKind), ccy);
+    $("historyContractionRows").innerHTML = historyRows(histKindFilter(entry.contraction, histConKind), ccy);
+  } else {
+    // 美股历史只存完好支撑，不分细类。
+    $("histExpKindTabs").style.display = "none";
+    $("histConKindTabs").style.display = "none";
+    $("historyExpansionRows").innerHTML = historyRows(entry.expansion, ccy);
+    $("historyContractionRows").innerHTML = historyRows(entry.contraction, ccy);
+  }
+  $("historyNote").textContent = "R = 当日成交量 / 前 20 日均量；放量 R ≥ 1.5，缩量 R ≤ 0.7。名单为当天收盘后发布的快照口径，只作回顾，不是买卖建议。" + (curMarket === "US" ? "美股名单只含完好支撑。" : "");
 }
 
 function drawChart(canvas, kl, rec) {
@@ -358,14 +398,17 @@ function drawChart(canvas, kl, rec) {
 }
 
 async function showDetail(key) {
-  const [, symbol] = key.split(":");
-  const rec = DATA.find((r) => r.symbol === symbol);
+  const [market, symbol] = key.split(":");
+  const rec = (DATA[market] || []).find((r) => r.symbol === symbol);
   if (!rec) return;
   selected = rec;
   lastRowKey = key;
+  const marketLabel = market === "A" ? "A 股" : "美股";
+  const ccy = market === "A" ? " 元" : " 美元";
+  const snapDate = MANIFEST ? (market === "A" ? MANIFEST.snapshot_date_a : MANIFEST.snapshot_date_us) : "—";
   $("detail").style.display = "block";
-  $("detailTitle").textContent = rec.symbol + " " + (rec.name || "") + "（A 股）";
-  $("detailMeta").textContent = "收盘价 " + (rec.close === null ? "数据未取到" : rec.close.toFixed(2) + " 元") + " · R 值 " + fmtRatio(rec.volume_ratio) + " · 快照日 " + (MANIFEST ? MANIFEST.snapshot_date_a : "—");
+  $("detailTitle").textContent = rec.symbol + " " + (rec.name || "") + "（" + marketLabel + "）";
+  $("detailMeta").textContent = "收盘价 " + (rec.close === null ? "数据未取到" : rec.close.toFixed(2) + ccy) + " · R 值 " + fmtRatio(rec.volume_ratio) + " · 快照日 " + (snapDate || "—");
   // 图在列表上方：先立刻把图滚到视野顶部，K 线画好后再滚一次（不平滑滚动，避免被拉到页面底部）。
   $("detail").scrollIntoView({ behavior: "auto", block: "start" });
   // 取 K 线失败时显示真实原因（HTTP 状态 / 网络错误），并重试一次；再失败就明说，不留空白图。
@@ -373,7 +416,9 @@ async function showDetail(key) {
   let lastErr = null;
   for (let attempt = 0; attempt < 2 && !kl; attempt++) {
     try {
-      const url = bust("data/kline/a/" + symbol + ".json");
+      // K 线文件名用 Yahoo 写法（BRK/B -> BRK-B），与发布文件名一致。
+      const file = symbol.replace(/[.\\/^]/g, "-") + ".json";
+      const url = bust("data/kline/" + market.toLowerCase() + "/" + file);
       const resp = await fetch(url);
       if (!resp.ok) throw new Error("HTTP " + resp.status + "（" + url.split("?")[0] + "）");
       kl = await resp.json();
@@ -418,8 +463,16 @@ async function loadAll() {
   MANIFEST = m;
   // 快照换了就先清空旧数据：没取到的市场宁可显示为空，也不能把旧快照的数据顶着新日期显示。
   const ver = m.generated_at ? encodeURIComponent(m.generated_at) : encodeURIComponent(m.snapshot_date_a || "");
-  if (ver !== DATA_VER) { DATA = []; DATA_VER = ver; }
-  DATA = await fetchJSON("data/a_scan.json?v=" + ver, "A 股数据");
+  if (ver !== DATA_VER) { DATA = { A: [], US: [] }; DATA_VER = ver; US_LOAD_ERROR = ""; }
+  DATA.A = await fetchJSON("data/a_scan.json?v=" + ver, "A 股数据");
+  // 美股数据随美股发布才有：没发布或取不到时只显示空名单并明说原因，
+  // 绝不用 A 股数据或旧快照顶替。
+  try {
+    DATA.US = await fetchJSON("data/us_scan.json?v=" + ver, "美股数据");
+  } catch (e) {
+    DATA.US = [];
+    US_LOAD_ERROR = "美股数据未发布或取不到（" + e.message + "）。";
+  }
   renderBanner(); renderList();
 }
 
@@ -427,6 +480,17 @@ document.querySelectorAll("#mainTabs button").forEach((b) => {
   b.addEventListener("click", () => {
     document.querySelectorAll("#mainTabs button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on"); curTab = b.getAttribute("data-tab");
+    $("detail").style.display = "none"; selected = null; lastRowKey = null;
+    renderTab();
+  });
+});
+document.querySelectorAll("#marketTabs button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#marketTabs button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); curMarket = b.getAttribute("data-market");
+    // 美股没有压力视图：切过去时回到支撑视图，避免沿用 A 股的压力态。
+    curDanger = "support";
+    document.querySelectorAll("#dangerTabs button").forEach((x) => x.classList.toggle("on", x.getAttribute("data-danger") === "support"));
     $("detail").style.display = "none"; selected = null; lastRowKey = null;
     renderTab();
   });
