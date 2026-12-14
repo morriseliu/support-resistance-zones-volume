@@ -14,7 +14,7 @@ let US_LOAD_ERROR = "";
 
 function findVisibleRow(key) {
   if (!key) return null;
-  return $("listRows") ? $("listRows").querySelector('tr[data-key="' + key + '"]') : null;
+  return $("listRows") ? $("listRows").querySelector('[data-key="' + key + '"]') : null;
 }
 
 function bust(url) {
@@ -40,12 +40,16 @@ function pctSpan(x) {
   const cls = x === null || x === undefined ? "" : x > 0 ? "pctUp" : x < 0 ? "pctDown" : "";
   return '<span class="' + cls + '">' + fmtSignedPct(x) + "</span>";
 }
-function entryLine(r) {
+function entryMeta(r) {
   if (!r.entry_close || r.close === null || r.close === undefined) return "";
   const cum = r.close / r.entry_close - 1;
   const d = (r.entry_date || "").split("-");
   const dTxt = d.length === 3 ? Number(d[1]) + "月" + Number(d[2]) + "日" : (r.entry_date || "");
-  return '<br><span class="entry">入选价 ' + r.entry_close.toFixed(2) + "（" + dTxt + "）· 今日 " + pctSpan(r.today_pct) + " · 较入选价 " + pctSpan(cum) + "</span>";
+  return "入选价 <b>" + r.entry_close.toFixed(2) + "</b>（" + dTxt + "）· 较入选价 " + pctSpan(cum);
+}
+function todayLine(r) {
+  if (r.today_pct === null || r.today_pct === undefined) return "";
+  return '<div class="today">今日 ' + pctSpan(r.today_pct) + "</div>";
 }
 
 
@@ -63,7 +67,7 @@ function zoneText(z) {
   if (z.flipped && z.hold_status === "unverifiable") s += '<span class="tag">未验证</span>';
   if (z.crossed_edge) s += '<span class="tag">已穿区沿</span>';
   if (z.weekly_same_price) s += '<span class="tag wk">日周同价</span>';
-  return '<div class="zone">' + s + "</div>";
+  return '<div class="zone' + (z.flipped ? " flipZone" : "") + '">' + s + "</div>";
 }
 
 function tradingDaysBetween(fromDate, toDate) {
@@ -101,13 +105,11 @@ function renderBanner() {
     : '<span class="bad">校验：' + (val.status || "未知") + "</span>";
   const vr = m.volume_rule || {};
   el.innerHTML =
-    "快照日期：A 股 " + (snapA || "—") + (snapUS ? " · 美股 " + snapUS : "") +
-    "<br>生成时间：" + (m.generated_at || "—") + "（UTC）" +
-    "<br>校验状态：" + valText + (val.checked_at ? " · 校验时间：" + val.checked_at : "") +
-    (val.details ? " · " + val.details : "") +
-    "<br>成功取数：A 股 " + (m.a_success ?? "—") + "/" + (m.a_universe ?? "—") +
+    "快照：A 股 <b>" + (snapA || "—") + "</b>" + (snapUS ? " · 美股 <b>" + snapUS + "</b>" : "") + " · " + valText +
+    '<br><span class="dim">生成 ' + (m.generated_at || "—") + "（UTC）· 成功取数 A 股 " + (m.a_success ?? "—") + "/" + (m.a_universe ?? "—") +
     (snapUS ? " · 美股 " + (m.us_success ?? "—") + "/" + (m.us_universe ?? "—") : "") +
-    "<br>量能规则：窗口 " + (vr.window ?? "—") + " 日 · 放量 R ≥ " + (vr.expansion_min ?? "—") + " · 缩量 R ≤ " + (vr.contraction_max ?? "—") + "（美股只做完好支撑）" +
+    (val.checked_at ? " · 校验 " + val.checked_at : "") + (val.details ? " · " + val.details : "") +
+    "<br>量能规则：窗口 " + (vr.window ?? "—") + " 日 · 放量 R ≥ " + (vr.expansion_min ?? "—") + " · 缩量 R ≤ " + (vr.contraction_max ?? "—") + "（美股只做完好支撑）</span>" +
     (stale ? '<br><b class="bad">过期提示：快照已超过 2 个交易日未更新（最早快照日 ' + oldest + "，距今约 " + age + " 个交易日），请以最新快照发布为准，旧数据不得当作新数据使用。</b>" : "");
 }
 
@@ -162,7 +164,7 @@ function renderList() {
   const key = tabFilter(curTab, curDanger);
   if (!key) {
     $("supKindTabs").style.display = "none";
-    $("listRows").innerHTML = '<tr><td colspan="5">本变体只过滤支撑名单，不另设压力名单。压力危险区请看「原版危险区」。</td></tr>';
+    $("listRows").innerHTML = '<div class="empty">本变体只过滤支撑名单，不另设压力名单。压力危险区请看「原版危险区」。</div>';
     return;
   }
   // 分类子选项只在 A 股支撑名单视图下显示；美股不分细类（名单已只含完好支撑）。
@@ -191,10 +193,22 @@ function renderList() {
       : (r.resistances || []).concat(r.flipped_resistances || []);
     const nearPct = curDanger === "support" ? 0.01 : 0.03;
     const near = zones.filter((z) => z.distance <= nearPct).map(zoneText).join("");
-    return '<tr class="clickable" data-key="' + curMarket + ":" + r.symbol + '"><td><b>' + r.symbol + "</b>" + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "<br>" + (r.name || "") + "（" + marketLabel + "）" + (curMarket === "A" && curDanger === "support" ? entryLine(r) : "") + "</td><td>" + (r.close === null ? "数据未取到" : r.close.toFixed(2) + ccy) + "</td><td>" + near + "</td><td>" + fmtPct(r[distKey]) + "</td><td>" + fmtRatio(r.volume_ratio) + "</td></tr>";
-  }).join("") || '<tr><td colspan="5">暂无进入该名单的票。</td></tr>';
-  document.querySelectorAll("#listRows tr").forEach((tr) => {
-    tr.addEventListener("click", () => showDetail(tr.getAttribute("data-key")));
+    const showEntry = curMarket === "A" && curDanger === "support";
+    const meta = [];
+    if (showEntry && entryMeta(r)) meta.push(entryMeta(r));
+    meta.push((curDanger === "support" ? "距支撑区 " : "距压力区 ") + "<b>" + fmtPct(r[distKey]) + "</b>");
+    meta.push("R <b>" + fmtRatio(r.volume_ratio) + "</b>");
+    return '<div class="card" data-key="' + curMarket + ":" + r.symbol + '">'
+      + '<div class="cardTop"><div><span class="sym">' + r.symbol + '</span><span class="name">' + (r.name || "") + "</span>"
+      + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "</div>"
+      + '<div class="price"><b>' + (r.close === null ? "数据未取到" : r.close.toFixed(2) + ccy) + "</b>"
+      + (showEntry ? todayLine(r) : "") + "</div></div>"
+      + '<div class="meta">' + meta.join(" · ") + "</div>"
+      + (near ? '<div class="zones">' + near + "</div>" : "")
+      + "</div>";
+  }).join("") || '<div class="empty">暂无进入该名单的票。</div>';
+  document.querySelectorAll("#listRows .card").forEach((el) => {
+    el.addEventListener("click", () => showDetail(el.getAttribute("data-key")));
   });
 }
 
@@ -430,7 +444,8 @@ async function showDetail(key) {
   const snapDate = MANIFEST ? (market === "A" ? MANIFEST.snapshot_date_a : MANIFEST.snapshot_date_us) : "—";
   $("detail").style.display = "block";
   $("detailTitle").textContent = rec.symbol + " " + (rec.name || "") + "（" + marketLabel + "）";
-  $("detailMeta").textContent = "收盘价 " + (rec.close === null ? "数据未取到" : rec.close.toFixed(2) + ccy) + " · R 值 " + fmtRatio(rec.volume_ratio) + " · 快照日 " + (snapDate || "—");
+  $("detailMeta").innerHTML = "收盘价 " + (rec.close === null ? "数据未取到" : rec.close.toFixed(2) + ccy) + " · R 值 " + fmtRatio(rec.volume_ratio) + " · 快照日 " + (snapDate || "—")
+    + (market === "A" && entryMeta(rec) ? " · " + entryMeta(rec) + " · 今日 " + pctSpan(rec.today_pct) : "");
   // 图在列表上方：先立刻把图滚到视野顶部，K 线画好后再滚一次（不平滑滚动，避免被拉到页面底部）。
   $("detail").scrollIntoView({ behavior: "auto", block: "start" });
   // 取 K 线失败时显示真实原因（HTTP 状态 / 网络错误），并重试一次；再失败就明说，不留空白图。
