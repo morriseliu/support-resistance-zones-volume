@@ -498,19 +498,27 @@ async function fetchJSON(url, label) {
 async function loadAll() {
   const m = await fetchJSON(bust("data/manifest.json"), "快照信息");
   MANIFEST = m;
+  renderBanner();
   // 快照换了就先清空旧数据：没取到的市场宁可显示为空，也不能把旧快照的数据顶着新日期显示。
   const ver = m.generated_at ? encodeURIComponent(m.generated_at) : encodeURIComponent(m.snapshot_date_a || "");
   if (ver !== DATA_VER) { DATA = { A: [], US: [] }; DATA_VER = ver; US_LOAD_ERROR = ""; }
-  DATA.A = await fetchJSON("data/a_scan.json?v=" + ver, "A 股数据");
+  // 只下危险区名单文件（约全量扫描的 1/4），两个市场并行取，页面先出名单；
+  // 旧快照没有危险区文件时回退全量文件。
+  const loadMarket = async (dangerFile, scanFile, label) => {
+    try { return await fetchJSON("data/" + dangerFile + "?v=" + ver, label); }
+    catch (e) { return await fetchJSON("data/" + scanFile + "?v=" + ver, label); }
+  };
+  const [aRes, usRes] = await Promise.allSettled([
+    loadMarket("a_danger.json", "a_scan.json", "A 股数据"),
+    loadMarket("us_danger.json", "us_scan.json", "美股数据"),
+  ]);
+  if (aRes.status === "fulfilled") DATA.A = aRes.value;
   // 美股数据随美股发布才有：没发布或取不到时只显示空名单并明说原因，
   // 绝不用 A 股数据或旧快照顶替。
-  try {
-    DATA.US = await fetchJSON("data/us_scan.json?v=" + ver, "美股数据");
-  } catch (e) {
-    DATA.US = [];
-    US_LOAD_ERROR = "美股数据未发布或取不到（" + e.message + "）。";
-  }
+  if (usRes.status === "fulfilled") { DATA.US = usRes.value; }
+  else { DATA.US = []; US_LOAD_ERROR = "美股数据未发布或取不到（" + usRes.reason.message + "）。"; }
   renderBanner(); renderList();
+  if (aRes.status === "rejected") throw aRes.reason;
 }
 
 document.querySelectorAll("#mainTabs button").forEach((b) => {
