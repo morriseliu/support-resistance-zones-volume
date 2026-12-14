@@ -1239,7 +1239,7 @@
     "volume_ratio": 1.0061,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -2909,7 +2909,7 @@
     "volume_ratio": 1.3616,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -3510,7 +3510,7 @@
     "volume_ratio": 1.2099,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 16.16,
     "today_pct": -0.023564954682779526
@@ -3807,7 +3807,7 @@
     "volume_ratio": 1.5969,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -4511,7 +4511,7 @@
     "volume_ratio": 0.6771,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -4880,7 +4880,7 @@
     "volume_ratio": 1.5837,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -6753,7 +6753,7 @@
     "volume_ratio": 0.9963,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -6998,7 +6998,7 @@
     "volume_ratio": 1.2626,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -9787,7 +9787,7 @@
     "volume_ratio": 3.1535,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -17615,7 +17615,7 @@
     "volume_ratio": 2.0075,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -19472,7 +19472,7 @@
     "volume_ratio": 0.9408,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -20091,7 +20091,7 @@
     "volume_ratio": 0.5576,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -20236,7 +20236,7 @@
     "volume_ratio": 2.4415,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -23264,7 +23264,7 @@
     "volume_ratio": 0.9718,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 14.96,
     "today_pct": -0.006640106241699861
@@ -23741,7 +23741,7 @@
     "volume_ratio": 1.1258,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 12.88,
     "today_pct": 0.030399999999999983
@@ -24121,7 +24121,7 @@
     "volume_ratio": 2.3653,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -24857,7 +24857,7 @@
     "volume_ratio": 0.9682,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 48.9,
     "today_pct": 0.005138746145940454
@@ -29328,7 +29328,7 @@
     "volume_ratio": 0.5974,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -30454,7 +30454,7 @@
     "volume_ratio": 0.6611,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -30734,7 +30734,7 @@
     "volume_ratio": 1.346,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -32413,7 +32413,7 @@
     "volume_ratio": 1.0661,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -33408,7 +33408,7 @@
     "volume_ratio": 0.5792,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -36781,7 +36781,7 @@
     "volume_ratio": 1.9019,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -37207,7 +37207,7 @@
     "volume_ratio": 1.6503,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -38276,7 +38276,7 @@
     "volume_ratio": 1.5943,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -38985,7 +38985,7 @@
     "volume_ratio": 1.6452,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -39711,7 +39711,7 @@
     "volume_ratio": 1.5793,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -40620,7 +40620,7 @@
     "volume_ratio": 1.0139,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -41738,7 +41738,7 @@
     "volume_ratio": 1.375,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -44834,7 +44834,7 @@
     "volume_ratio": 1.0467,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -48218,7 +48218,7 @@
     "volume_ratio": 0.8016,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -48467,7 +48467,7 @@
     "volume_ratio": 1.1306,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -49030,7 +49030,7 @@
     "volume_ratio": 2.3489,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -50135,7 +50135,7 @@
     "volume_ratio": 0.7007,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -50768,7 +50768,7 @@
     "volume_ratio": 1.1744,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -53547,7 +53547,7 @@
     "volume_ratio": 1.2961,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -56773,7 +56773,7 @@
     "volume_ratio": 3.0103,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -59784,7 +59784,7 @@
     "volume_ratio": 0.9322,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -64678,7 +64678,7 @@
     "volume_ratio": 1.2788,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -65718,7 +65718,7 @@
     "volume_ratio": 1.411,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -68443,7 +68443,7 @@
     "volume_ratio": 0.8674,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -68939,7 +68939,7 @@
     "volume_ratio": 1.4858,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -69808,7 +69808,7 @@
     "volume_ratio": 0.3366,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -70080,7 +70080,7 @@
     "volume_ratio": 0.9085,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -71178,7 +71178,7 @@
     "volume_ratio": 0.6316,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 9.66,
     "today_pct": -0.015290519877675823
@@ -75406,7 +75406,7 @@
     "volume_ratio": 1.3126,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -75786,7 +75786,7 @@
     "volume_ratio": 0.9087,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -77334,7 +77334,7 @@
     "volume_ratio": 0.7343,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -78132,7 +78132,7 @@
     "volume_ratio": 0.7588,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -82299,7 +82299,7 @@
     "volume_ratio": 1.4287,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -85415,7 +85415,7 @@
     "volume_ratio": 0.9175,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -94244,7 +94244,7 @@
     "volume_ratio": 0.7023,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -104036,7 +104036,7 @@
     "volume_ratio": 1.6413,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -104255,7 +104255,7 @@
     "volume_ratio": 0.8645,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -105339,7 +105339,7 @@
     "volume_ratio": 1.2031,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -105775,7 +105775,7 @@
     "volume_ratio": 0.9529,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -106863,7 +106863,7 @@
     "volume_ratio": 0.9693,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -120238,7 +120238,7 @@
     "volume_ratio": 0.6445,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -123618,7 +123618,7 @@
     "volume_ratio": 1.0126,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 9.14,
     "today_pct": -0.01295896328293733
@@ -124825,7 +124825,7 @@
     "volume_ratio": 1.6776,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -125913,7 +125913,7 @@
     "volume_ratio": 2.2788,
     "in_expansion_list": true,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 14.15,
     "today_pct": -0.02076124567474036
@@ -127820,7 +127820,7 @@
     "volume_ratio": 2.6332,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -128311,7 +128311,7 @@
     "volume_ratio": 1.3015,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -131427,7 +131427,7 @@
     "volume_ratio": 6.7006,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -131625,7 +131625,7 @@
     "volume_ratio": 1.1426,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -132108,7 +132108,7 @@
     "volume_ratio": 0.8252,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 11.24,
     "today_pct": 0.008071748878923701
@@ -132858,7 +132858,7 @@
     "volume_ratio": 1.8182,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -136111,7 +136111,7 @@
     "volume_ratio": 1.7215,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -137833,7 +137833,7 @@
     "volume_ratio": 1.0305,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 48.48,
     "today_pct": 0.0214917825537293
@@ -139387,7 +139387,7 @@
     "volume_ratio": 0.6786,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -140197,7 +140197,7 @@
     "volume_ratio": 0.9847,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 41.96,
     "today_pct": 0.013281815986476708
@@ -141273,7 +141273,7 @@
     "volume_ratio": 0.6618,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -141786,7 +141786,7 @@
     "volume_ratio": 1.0529,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -142273,7 +142273,7 @@
     "volume_ratio": 0.5941,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -143607,7 +143607,7 @@
     "volume_ratio": 1.5151,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -145911,7 +145911,7 @@
     "volume_ratio": 1.5419,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -147919,7 +147919,7 @@
     "volume_ratio": 1.1524,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 23.78,
     "today_pct": 0.008909630886720477
@@ -150693,7 +150693,7 @@
     "volume_ratio": 0.6898,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -151258,7 +151258,7 @@
     "volume_ratio": 1.0816,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -151703,7 +151703,7 @@
     "volume_ratio": 1.0138,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -152501,7 +152501,7 @@
     "volume_ratio": 1.0237,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -153647,7 +153647,7 @@
     "volume_ratio": 1.7941,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -154184,7 +154184,7 @@
     "volume_ratio": 1.9474,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -154775,7 +154775,7 @@
     "volume_ratio": 0.4637,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 60.5,
     "today_pct": 0.021097046413502074
@@ -157449,7 +157449,7 @@
     "volume_ratio": 1.3095,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -158873,7 +158873,7 @@
     "volume_ratio": 1.3482,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -159445,7 +159445,7 @@
     "volume_ratio": 0.5834,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -159686,7 +159686,7 @@
     "volume_ratio": 1.0465,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -160484,7 +160484,7 @@
     "volume_ratio": 0.6192,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -162426,7 +162426,7 @@
     "volume_ratio": 0.9789,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -164268,7 +164268,7 @@
     "volume_ratio": 1.1878,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -164517,7 +164517,7 @@
     "volume_ratio": 0.8315,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -166905,7 +166905,7 @@
     "volume_ratio": 1.4447,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -169406,7 +169406,7 @@
     "volume_ratio": 1.6972,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -169655,7 +169655,7 @@
     "volume_ratio": 0.5596,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -170294,7 +170294,7 @@
     "volume_ratio": 0.7003,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -171231,7 +171231,7 @@
     "volume_ratio": 0.8917,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -175493,7 +175493,7 @@
     "volume_ratio": 1.7459,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -176205,7 +176205,7 @@
     "volume_ratio": 1.7035,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -176478,7 +176478,7 @@
     "volume_ratio": 1.2928,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -179839,7 +179839,7 @@
     "volume_ratio": 1.2635,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -182408,7 +182408,7 @@
     "volume_ratio": 0.5639,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -184504,7 +184504,7 @@
     "volume_ratio": 2.4673,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -187530,7 +187530,7 @@
     "volume_ratio": 1.5028,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -188712,7 +188712,7 @@
     "volume_ratio": 2.6145,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -190055,7 +190055,7 @@
     "volume_ratio": 0.7977,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -193957,7 +193957,7 @@
     "volume_ratio": 0.79,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -194185,7 +194185,7 @@
     "volume_ratio": 0.8004,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -197710,7 +197710,7 @@
     "volume_ratio": 0.589,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -198012,7 +198012,7 @@
     "volume_ratio": 1.2787,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -200240,7 +200240,7 @@
     "volume_ratio": 1.1572,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -202054,7 +202054,7 @@
     "volume_ratio": 0.8059,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -204707,7 +204707,7 @@
     "volume_ratio": 2.2117,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -206498,7 +206498,7 @@
     "volume_ratio": 2.8545,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -207197,7 +207197,7 @@
     "volume_ratio": 1.1294,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -213943,7 +213943,7 @@
     "volume_ratio": 0.6388,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -218904,7 +218904,7 @@
     "volume_ratio": 0.8219,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -223076,7 +223076,7 @@
     "volume_ratio": 1.4277,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -224516,7 +224516,7 @@
     "volume_ratio": 0.5935,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -226668,7 +226668,7 @@
     "volume_ratio": 1.2515,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -230055,7 +230055,7 @@
     "volume_ratio": 1.0923,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -232221,7 +232221,7 @@
     "volume_ratio": 1.3974,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -233765,7 +233765,7 @@
     "volume_ratio": 0.8282,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -233941,7 +233941,7 @@
     "volume_ratio": 6.044,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -236499,7 +236499,7 @@
     "volume_ratio": 0.736,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -237651,7 +237651,7 @@
     "volume_ratio": 0.5833,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -237813,7 +237813,7 @@
     "volume_ratio": 0.8234,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -238913,7 +238913,7 @@
     "volume_ratio": 0.8553,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -242261,7 +242261,7 @@
     "volume_ratio": 1.2014,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -243211,7 +243211,7 @@
     "volume_ratio": 0.9632,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -245546,7 +245546,7 @@
     "volume_ratio": 1.0096,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -246568,7 +246568,7 @@
     "volume_ratio": 0.7092,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -248660,7 +248660,7 @@
     "volume_ratio": 0.842,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -250700,7 +250700,7 @@
     "volume_ratio": 0.5915,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -250955,7 +250955,7 @@
     "volume_ratio": 0.8861,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -253161,7 +253161,7 @@
     "volume_ratio": 1.0401,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -256685,7 +256685,7 @@
     "volume_ratio": 1.5677,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -256880,7 +256880,7 @@
     "volume_ratio": 1.2033,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -257168,7 +257168,7 @@
     "volume_ratio": 0.7573,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -259141,7 +259141,7 @@
     "volume_ratio": 1.0954,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -260267,7 +260267,7 @@
     "volume_ratio": 0.5411,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -260614,7 +260614,7 @@
     "volume_ratio": 1.1938,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -263073,7 +263073,7 @@
     "volume_ratio": 0.8007,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -265395,7 +265395,7 @@
     "volume_ratio": 1.8431,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -265641,7 +265641,7 @@
     "volume_ratio": 5.2274,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -269152,7 +269152,7 @@
     "volume_ratio": 0.9849,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -272214,7 +272214,7 @@
     "volume_ratio": 1.0531,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -273486,7 +273486,7 @@
     "volume_ratio": 0.4286,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -277452,7 +277452,7 @@
     "volume_ratio": 1.7326,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -279044,7 +279044,7 @@
     "volume_ratio": 0.8669,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 9.08,
     "today_pct": 0.007769145394006749
@@ -279222,7 +279222,7 @@
     "volume_ratio": 0.8406,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -283904,7 +283904,7 @@
     "volume_ratio": 1.3442,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -296202,7 +296202,7 @@
     "volume_ratio": 0.9786,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 8.57,
     "today_pct": 0.014201183431952868
@@ -297566,7 +297566,7 @@
     "volume_ratio": 2.2341,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -299065,7 +299065,7 @@
     "volume_ratio": 0.6756,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -300622,7 +300622,7 @@
     "volume_ratio": 0.3166,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -301131,7 +301131,7 @@
     "volume_ratio": 0.6177,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -305155,7 +305155,7 @@
     "volume_ratio": 1.7413,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -306304,7 +306304,7 @@
     "volume_ratio": 1.0578,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -309471,7 +309471,7 @@
     "volume_ratio": 1.0536,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -313078,7 +313078,7 @@
     "volume_ratio": 2.2729,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -313925,7 +313925,7 @@
     "volume_ratio": 1.51,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -316473,7 +316473,7 @@
     "volume_ratio": 2.5228,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -318455,7 +318455,7 @@
     "volume_ratio": 0.8099,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -319849,7 +319849,7 @@
     "volume_ratio": 0.7404,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 17.34,
     "today_pct": 0.008139534883720989
@@ -320266,7 +320266,7 @@
     "volume_ratio": 0.7989,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -325416,7 +325416,7 @@
     "volume_ratio": 2.5379,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -328227,7 +328227,7 @@
     "volume_ratio": 1.1118,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -330117,7 +330117,7 @@
     "volume_ratio": 1.4102,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -330596,7 +330596,7 @@
     "volume_ratio": 2.0019,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -332673,7 +332673,7 @@
     "volume_ratio": 1.3011,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -334677,7 +334677,7 @@
     "volume_ratio": 1.1058,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -337691,7 +337691,7 @@
     "volume_ratio": 1.2475,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -342100,7 +342100,7 @@
     "volume_ratio": 2.3609,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -342217,7 +342217,7 @@
     "volume_ratio": 0.4155,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -343997,7 +343997,7 @@
     "volume_ratio": 0.7632,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -346840,7 +346840,7 @@
     "volume_ratio": 0.8938,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -349854,7 +349854,7 @@
     "volume_ratio": 1.6964,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -351303,7 +351303,7 @@
     "volume_ratio": 0.5805,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -355607,7 +355607,7 @@
     "volume_ratio": 0.7112,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -356346,7 +356346,7 @@
     "volume_ratio": 0.8449,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -356917,7 +356917,7 @@
     "volume_ratio": 1.2478,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -358204,7 +358204,7 @@
     "volume_ratio": 1.8955,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -359895,7 +359895,7 @@
     "volume_ratio": 0.6292,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -362043,7 +362043,7 @@
     "volume_ratio": 0.5483,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -364416,7 +364416,7 @@
     "volume_ratio": 1.4215,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -366834,7 +366834,7 @@
     "volume_ratio": 0.6691,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -368410,7 +368410,7 @@
     "volume_ratio": 0.6597,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -370518,7 +370518,7 @@
     "volume_ratio": 0.9051,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -372151,7 +372151,7 @@
     "volume_ratio": 0.7727,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 19.07,
     "today_pct": -0.05594059405940588
@@ -374533,7 +374533,7 @@
     "volume_ratio": 1.3504,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -375062,7 +375062,7 @@
     "volume_ratio": 0.9404,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -377243,7 +377243,7 @@
     "volume_ratio": 1.1123,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -377681,7 +377681,7 @@
     "volume_ratio": 0.6814,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -380441,7 +380441,7 @@
     "volume_ratio": 1.3056,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -387203,7 +387203,7 @@
     "volume_ratio": 0.7729,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -388415,7 +388415,7 @@
     "volume_ratio": 0.6678,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -392582,7 +392582,7 @@
     "volume_ratio": 0.8797,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -394329,7 +394329,7 @@
     "volume_ratio": 0.6387,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -395497,7 +395497,7 @@
     "volume_ratio": 0.7375,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -395795,7 +395795,7 @@
     "volume_ratio": 0.57,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 157.17,
     "today_pct": -0.00839116719242905
@@ -399960,7 +399960,7 @@
     "volume_ratio": 0.8759,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 12.31,
     "today_pct": -0.03450980392156855
@@ -400233,7 +400233,7 @@
     "volume_ratio": 0.8052,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -404494,7 +404494,7 @@
     "volume_ratio": 0.6081,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -405222,7 +405222,7 @@
     "volume_ratio": 1.1149,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 42.31,
     "today_pct": -0.0021226415094338646
@@ -406067,7 +406067,7 @@
     "volume_ratio": 1.4772,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -409503,7 +409503,7 @@
     "volume_ratio": 1.045,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -413969,7 +413969,7 @@
     "volume_ratio": 1.9237,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -417227,7 +417227,7 @@
     "volume_ratio": 5.7577,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -417384,7 +417384,7 @@
     "volume_ratio": 0.8589,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -419951,7 +419951,7 @@
     "volume_ratio": 1.1363,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -421732,7 +421732,7 @@
     "volume_ratio": 0.9504,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -426265,7 +426265,7 @@
     "volume_ratio": 1.1295,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 126.69,
     "today_pct": 0.01693690801091674
@@ -426945,7 +426945,7 @@
     "volume_ratio": 2.5198,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -428789,7 +428789,7 @@
     "volume_ratio": 0.5844,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -429667,7 +429667,7 @@
     "volume_ratio": 1.4317,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -431527,7 +431527,7 @@
     "volume_ratio": 1.128,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -440749,7 +440749,7 @@
     "volume_ratio": 0.7932,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -442475,7 +442475,7 @@
     "volume_ratio": 0.6369,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -443059,7 +443059,7 @@
     "volume_ratio": 1.4855,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -444260,7 +444260,7 @@
     "volume_ratio": 0.7274,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -444675,7 +444675,7 @@
     "volume_ratio": 0.8721,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -445121,7 +445121,7 @@
     "volume_ratio": 0.6942,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 60.2,
     "today_pct": 0.013980124642075209
@@ -448023,7 +448023,7 @@
     "volume_ratio": 0.9883,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -449957,7 +449957,7 @@
     "volume_ratio": 0.5716,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -450198,7 +450198,7 @@
     "volume_ratio": 1.0155,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -455733,7 +455733,7 @@
     "volume_ratio": 0.9962,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -462256,7 +462256,7 @@
     "volume_ratio": 0.5981,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -465464,7 +465464,7 @@
     "volume_ratio": 0.5061,
     "in_expansion_list": false,
     "in_contraction_list": true,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": "2026-12-14",
     "entry_close": 21.13,
     "today_pct": -0.0014177693761815435
@@ -469791,7 +469791,7 @@
     "volume_ratio": 0.7716,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -469948,7 +469948,7 @@
     "volume_ratio": 0.6153,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -470281,7 +470281,7 @@
     "volume_ratio": 1.811,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
@@ -471481,7 +471481,7 @@
     "volume_ratio": 0.7358,
     "in_expansion_list": false,
     "in_contraction_list": false,
-    "is_new_danger": false,
+    "is_new_danger": true,
     "entry_date": null,
     "entry_close": null,
     "today_pct": null
