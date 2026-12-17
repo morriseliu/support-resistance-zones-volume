@@ -98,6 +98,7 @@ input,select{padding:8px 10px;font-size:14px;border:1px solid var(--border);bord
 <button data-tab="expansion" class="on">放量变体</button>
 <button data-tab="contraction">缩量变体</button>
 <button data-tab="original">原版危险区</button>
+<button data-tab="removed">今日移走</button>
 <button data-tab="history">历史回顾</button>
 </div>
 
@@ -136,6 +137,16 @@ input,select{padding:8px 10px;font-size:14px;border:1px solid var(--border);bord
 </details>
 </div>
 
+<section id="removedSection" style="display:none">
+<p class="summary" id="removedMeta">正在加载……</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>代码 / 名称</th><th>昨收 → 今收</th><th>涨跌</th><th>移走原因</th></tr></thead>
+<tbody id="removedRows"></tbody>
+</table>
+</div>
+</section>
+
 <section id="historySection" style="display:none">
 <p class="small">历史回顾：每天收盘后发布的量能变体名单存档，只作回顾，不是买卖建议。点日历上有名单的日子，查看当天的两张名单（放量变体 / 缩量变体），按离支撑距离从小到大排序；A 股名单可再按完好支撑 / 翻转支撑分，美股名单只含完好支撑。R = 当日成交量 / 前 20 日均量。从 2026 年 12 月 1 日起，往后每天接着攒。</p>
 <div class="calNav">
@@ -164,11 +175,18 @@ input,select{padding:8px 10px;font-size:14px;border:1px solid var(--border);bord
 <tbody id="historyContractionRows"></tbody>
 </table>
 </div>
+<h2 id="historyRemovedTitle"></h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>代码 / 名称</th><th>昨收 → 今收</th><th>涨跌</th><th>移走原因</th></tr></thead>
+<tbody id="historyRemovedRows"></tbody>
+</table>
+</div>
 <p class="small" id="historyNote"></p>
 </section>
 </main>
 <footer>数据来源：A 股腾讯快照与新浪日 K；美股纳斯达克名单与雅虎日 K。基准日与校验状态见页顶快照信息。规则全文见仓库冻结规格 SPEC_FROZEN_VARIANT_20261129.md（量能过滤）与原版 SPEC_FROZEN_20261122.md（区定义）；美股扩展见 US_VOLUME_EXTENSION_20261213.md。</footer>
 </div>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
