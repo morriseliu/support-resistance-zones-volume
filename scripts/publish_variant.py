@@ -258,8 +258,15 @@ def main():
 
     with open(args.validation, encoding="utf-8") as f:
         val = json.load(f)
-    if val.get("status") != "PASS":
+    if val.get("status") not in ("PASS", "PARTIAL"):
         raise SystemExit("refusing to publish: validation status is %s" % val.get("status"))
+    market_status = val.get("market_status") or {"US": "PASS", "A": "PASS"}
+    prev_manifest = {}
+    try:
+        with open(data / "manifest.json", encoding="utf-8") as f:
+            prev_manifest = json.load(f)
+    except Exception:
+        prev_manifest = {}
 
     a_scan = one(str(scan / "a" / "a_scan_*.json"))
     with open(scan / "a" / "a_manifest.json", encoding="utf-8") as f:
@@ -281,15 +288,17 @@ def main():
         with open(us_manifest_path, encoding="utf-8") as f:
             um = json.load(f)
 
-    n_new_a = annotate_new_danger(a_scan, data / "a_scan.json", data / "a_scan.json",
-                                  entry_kline_dir=scan / "kline" / "a")
-    for src in glob.glob(str(scan / "a" / "a_scan_*.csv")):
-        shutil.copyfile(src, data / "a_scan.csv")
-    for src in glob.glob(str(scan / "kline" / "a" / "*.json")):
-        normalize_kline(src, data / "kline" / "a" / Path(src).name)
+    n_new_a = 0
+    if market_status.get("A") == "PASS":
+        n_new_a = annotate_new_danger(a_scan, data / "a_scan.json", data / "a_scan.json",
+                                      entry_kline_dir=scan / "kline" / "a")
+        for src in glob.glob(str(scan / "a" / "a_scan_*.csv")):
+            shutil.copyfile(src, data / "a_scan.csv")
+        for src in glob.glob(str(scan / "kline" / "a" / "*.json")):
+            normalize_kline(src, data / "kline" / "a" / Path(src).name)
 
     n_new_us = 0
-    if has_us:
+    if has_us and market_status.get("US") == "PASS":
         (data / "kline" / "us").mkdir(parents=True, exist_ok=True)
         us_scan = Path(us_scan_hits[0])
         n_new_us = annotate_new_danger(us_scan, data / "us_scan.json", data / "us_scan.json")
@@ -299,18 +308,19 @@ def main():
             normalize_kline(src, data / "kline" / "us" / Path(src).name)
 
     manifest = {
-        "snapshot_date_a": am["snapshot_date"],
+        "snapshot_date_a": am["snapshot_date"] if market_status.get("A") == "PASS" else prev_manifest.get("snapshot_date_a"),
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "a_universe": am.get("universe_count"),
-        "a_success": am.get("success"),
-        "a_success_rate": val.get("success_rate_a"),
+        "a_universe": am.get("universe_count") if market_status.get("A") == "PASS" else prev_manifest.get("a_universe"),
+        "a_success": am.get("success") if market_status.get("A") == "PASS" else prev_manifest.get("a_success"),
+        "a_success_rate": val.get("success_rate_a") if market_status.get("A") == "PASS" else prev_manifest.get("a_success_rate"),
+        "market_status": market_status,
         "hold_validation_version": am.get("hold_validation_version"),
         "near_pct": am.get("near_pct"),
         "near_pct_resistance": am.get("near_pct_resistance"),
-        "support_danger_count": am.get("support_danger_count"),
-        "resistance_danger_count": am.get("resistance_danger_count"),
-        "expansion_count": am.get("expansion_count"),
-        "contraction_count": am.get("contraction_count"),
+        "support_danger_count": am.get("support_danger_count") if market_status.get("A") == "PASS" else prev_manifest.get("support_danger_count"),
+        "resistance_danger_count": am.get("resistance_danger_count") if market_status.get("A") == "PASS" else prev_manifest.get("resistance_danger_count"),
+        "expansion_count": am.get("expansion_count") if market_status.get("A") == "PASS" else prev_manifest.get("expansion_count"),
+        "contraction_count": am.get("contraction_count") if market_status.get("A") == "PASS" else prev_manifest.get("contraction_count"),
         "volume_rule": am.get("volume_rule"),
         "validation": {
             "status": val["status"],
@@ -319,7 +329,7 @@ def main():
             "failures": val.get("failures", []),
         },
     }
-    if has_us:
+    if has_us and market_status.get("US") == "PASS":
         manifest["snapshot_date_us"] = um["snapshot_date"]
         manifest["us_universe"] = um.get("universe_count")
         manifest["us_success"] = um.get("success")
@@ -329,6 +339,12 @@ def main():
         manifest["us_resistance_danger_count"] = um.get("resistance_danger_count")
         manifest["us_expansion_count"] = um.get("expansion_count")
         manifest["us_contraction_count"] = um.get("contraction_count")
+    elif prev_manifest.get("snapshot_date_us"):
+        for k in ("snapshot_date_us", "us_universe", "us_success", "us_success_rate",
+                  "us_support_danger_count", "us_resistance_danger_count",
+                  "us_expansion_count", "us_contraction_count"):
+            if k in prev_manifest:
+                manifest[k] = prev_manifest[k]
     with open(data / "manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     print("published variant snapshot A %s (new danger: %d; expansion %d, "
