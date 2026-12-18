@@ -247,6 +247,7 @@ async function loadHistory() {
   $("calHint").textContent = "正在加载历史名单……";
   try {
     HISTORY[curMarket] = await fetchJSON(bust(file), label);
+    try { await loadRemoved(curMarket === "US"); } catch (e) { /* 移走记录取不到不挡名单 */ }
   } catch (e) {
     $("calHint").textContent = label + "取不到：" + e.message + "，请稍后重试。";
     throw e;
@@ -279,7 +280,8 @@ function renderCalendar() {
   const dim = new Date(histYear, histMonth + 1, 0).getDate();
   for (let d = 1; d <= dim; d++) {
     const ds = histDateStr(histYear, histMonth, d);
-    const has = !!dates[ds];
+    const remHist = curMarket === "US" ? REMOVED_US : REMOVED;
+    const has = !!dates[ds] || !!(remHist && remHist[ds]);
     const cls = "calDay" + (has ? " has" : " dim") + (ds === histDate ? " sel" : "");
     html += has
       ? '<button type="button" class="' + cls + '" data-date="' + ds + '">' + d + "</button>"
@@ -336,6 +338,7 @@ function renderHistoryLists() {
     $("historyExpansionRows").innerHTML = "";
     $("historyContractionRows").innerHTML = "";
     $("historyNote").textContent = "";
+    renderHistoryRemoved(histDate, curMarket === "US");
     return;
   }
   const parts = histDate.split("-").map(Number);
@@ -354,7 +357,8 @@ function renderHistoryLists() {
     $("historyExpansionRows").innerHTML = historyRows(entry.expansion, ccy);
     $("historyContractionRows").innerHTML = historyRows(entry.contraction, ccy);
   }
-  renderHistoryRemoved(entry.benchmark_date, curMarket === "US");
+  const remHist2 = curMarket === "US" ? REMOVED_US : REMOVED;
+  renderHistoryRemoved(remHist2 && remHist2[histDate] ? histDate : entry.benchmark_date, curMarket === "US");
   $("historyNote").textContent = "R = 当日成交量 / 前 20 日均量；放量 R ≥ 1.5，缩量 R ≤ 0.7。名单为当天收盘后发布的快照口径，只作回顾，不是买卖建议。" + (curMarket === "US" ? "美股名单只含完好支撑。" : "");
 }
 
