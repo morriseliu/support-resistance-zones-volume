@@ -1,11 +1,11 @@
 {
   "snapshot_date_a": "2026-12-18",
-  "generated_at": "2026-12-18T16:07:55.972837Z",
+  "generated_at": "2026-12-19T03:22:00.245021Z",
   "a_universe": 1891,
   "a_success": 1853,
   "a_success_rate": 0.9799,
   "market_status": {
-    "US": "FAIL",
+    "US": "PASS",
     "A": "PASS"
   },
   "hold_validation_version": 1,
@@ -22,19 +22,17 @@
     "spec": "SPEC_FROZEN_VARIANT_20261129.md sec.3"
   },
   "validation": {
-    "status": "PARTIAL",
-    "checked_at": "2026-12-18T16:07:52.487968Z",
-    "details": "success rate: A 0.980; variant lists: expansion 2, contraction 22, both subsets of support danger 52; success rate: US 0.990; US variant lists: expansion 0, contraction 1, both intact-only subsets of support danger 11; FAILURES: US spot-check META source close 713.5750122070312 != scan 713.5999755859375",
-    "failures": [
-      "US spot-check META source close 713.5750122070312 != scan 713.5999755859375"
-    ]
+    "status": "PASS",
+    "checked_at": "2026-12-19T03:21:57.244964Z",
+    "details": "success rate: A 0.980; variant lists: expansion 2, contraction 22, both subsets of support danger 52; success rate: US 0.990; US variant lists: expansion 2, contraction 0, both intact-only subsets of support danger 12",
+    "failures": []
   },
-  "snapshot_date_us": "2026-12-17",
+  "snapshot_date_us": "2026-12-18",
   "us_universe": 300,
-  "us_success": 296,
-  "us_success_rate": 0.9867,
-  "us_support_danger_count": 19,
-  "us_resistance_danger_count": 128,
-  "us_expansion_count": 0,
-  "us_contraction_count": 1
+  "us_success": 297,
+  "us_success_rate": 0.99,
+  "us_support_danger_count": 12,
+  "us_resistance_danger_count": 131,
+  "us_expansion_count": 2,
+  "us_contraction_count": 0
 }
