@@ -200,7 +200,7 @@ function renderList() {
     meta.push("R <b>" + fmtRatio(r.volume_ratio) + "</b>");
     return '<div class="card" data-key="' + curMarket + ":" + r.symbol + '">'
       + '<div class="cardTop"><div><span class="sym">' + r.symbol + '</span><span class="name">' + (r.name || "") + "</span>"
-      + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + "</div>"
+      + (r.is_new_danger ? '<span class="tag new">新增</span>' : "") + (curMarket === "A" && curDanger === "support" && r.mild_volume ? '<span class="tag exp">温和放量</span>' : "") + "</div>"
       + '<div class="price"><b>' + (r.close === null ? "数据未取到" : r.close.toFixed(2) + ccy) + "</b>"
       + (showEntry ? todayLine(r) : "") + "</div></div>"
       + '<div class="meta">' + meta.join(" · ") + "</div>"
