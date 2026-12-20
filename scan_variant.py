@@ -148,7 +148,7 @@ def main(argv=None):
                   "nearest_support_distance", "nearest_resistance_distance",
                   "in_support_danger", "in_resistance_danger",
                   "has_valid_zone", "error",
-                  "volume_ratio", "in_expansion_list", "in_contraction_list"]
+                  "volume_ratio", "mild_volume", "in_expansion_list", "in_contraction_list"]
     scan_csv = out_dir / ("a_scan_%s.csv" % tag)
     with scan_csv.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fieldnames)
