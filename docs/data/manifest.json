@@ -1,20 +1,20 @@
 {
   "snapshot_date_a": "2026-12-21",
-  "generated_at": "2026-12-21T09:58:12.553345Z",
+  "generated_at": "2026-12-21T19:47:29.550603Z",
   "a_universe": 1893,
   "a_success": 1855,
   "a_success_rate": 0.9799,
   "market_status": {
-    "US": "PASS",
+    "US": "FAIL",
     "A": "PASS"
   },
   "hold_validation_version": 1,
   "near_pct": 0.01,
   "near_pct_resistance": 0.03,
-  "support_danger_count": 41,
+  "support_danger_count": 40,
   "resistance_danger_count": 614,
   "expansion_count": 0,
-  "contraction_count": 18,
+  "contraction_count": 17,
   "volume_rule": {
     "window": 20,
     "expansion_min": 1.5,
@@ -22,10 +22,12 @@
     "spec": "SPEC_FROZEN_VARIANT_20261129.md sec.3"
   },
   "validation": {
-    "status": "PASS",
-    "checked_at": "2026-12-21T09:58:09.547873Z",
-    "details": "success rate: A 0.980; variant lists: expansion 0, contraction 18, both subsets of support danger 41; success rate: US 0.990; US variant lists: expansion 2, contraction 0, both intact-only subsets of support danger 12",
-    "failures": []
+    "status": "PARTIAL",
+    "checked_at": "2026-12-21T19:47:25.372516Z",
+    "details": "success rate: A 0.980; variant lists: expansion 0, contraction 17, both subsets of support danger 40; success rate: US 0.990; US variant lists: expansion 0, contraction 1, both intact-only subsets of support danger 12; FAILURES: US spot-check META source close 722.0999755859375 != scan 722.344970703125",
+    "failures": [
+      "US spot-check META source close 722.0999755859375 != scan 722.344970703125"
+    ]
   },
   "snapshot_date_us": "2026-12-18",
   "us_universe": 300,
