@@ -38,6 +38,22 @@ EXPAND_MIN = 1.5
 SHRINK_MAX = 0.7
 
 
+def us_market_open(now=None):
+    """True during the regular US session (09:30-16:00 ET, Mon-Fri).
+
+    Liu 2026-12-23: do not spot-check US closes while the US market is
+    open - prices are still moving, so an exact-match recheck fails on
+    intraday drift and drags the whole snapshot to PARTIAL. The US
+    spot-check runs after the US close instead.
+    """
+    from zoneinfo import ZoneInfo
+    et = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    if et.weekday() >= 5:
+        return False
+    mins = et.hour * 60 + et.minute
+    return 9 * 60 + 30 <= mins < 16 * 60
+
+
 def yahoo_close(symbol):
     # period2 must stay ahead of "now" (same as scan_us.py): a fixed
     # period2 freezes the last bar at that date. Mirrors the original
@@ -245,8 +261,12 @@ def main():
                     failures.append(
                         "US success rate %.3f is >5pp below previous %.3f"
                         % (us_rate, float(prev_rate)))
-            # live spot-check (same tolerance and skip flag as the A side)
-            if not args.skip_live_check:
+            # live spot-check (same tolerance and skip flag as the A side);
+            # skipped while the US market is open (Liu 2026-12-23)
+            if not args.skip_live_check and us_market_open():
+                notes.append("US spot-check skipped: US market open, "
+                             "rechecked after US close")
+            if not args.skip_live_check and not us_market_open():
                 by_sym = {r["symbol"]: r for r in u}
                 for sym in SPOT_US:
                     try:
@@ -308,19 +328,7 @@ def main():
                          "both intact-only subsets of support danger %d"
                          % (u_ex, u_sh, u_sd))
 
-    # Per-market gate (2026-12-18, Liu): A-shares publish even if US lags.
-    market_failures = {"US": [], "A": []}
-    for f in failures:
-        if f.startswith("US ") or "spot-check META" in f or "spot-check TSM" in f \
-                or "spot-check TSLA" in f or "spot-check AVGO" in f:
-            market_failures["US"].append(f)
-        elif f.startswith("A ") or "spot-check 600519" in f:
-            market_failures["A"].append(f)
-        else:
-            market_failures["US"].append(f); market_failures["A"].append(f)
-    market_status = {k: ("PASS" if not v else "FAIL") for k, v in market_failures.items()}
-    passed = [k for k, v in market_status.items() if v == "PASS"]
-    status = "PASS" if len(passed) == 2 else ("PARTIAL" if passed else "FAIL")
+    status = "PASS" if not failures else "FAIL"
     result = {
         "status": status,
         "checked_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -328,8 +336,6 @@ def main():
         "success_rate_a": round(rate, 4),
         "spot_check": spot,
         "failures": failures,
-        "market_status": market_status,
-        "market_failures": market_failures,
         "notes": notes,
         "details": ("; ".join(notes) if notes else "")
                    + ("; FAILURES: " + "; ".join(failures) if failures else ""),
@@ -342,7 +348,7 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if status in ("PASS", "PARTIAL") else 1
+    return 0 if status == "PASS" else 1
 
 
 if __name__ == "__main__":
