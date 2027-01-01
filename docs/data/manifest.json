@@ -1,6 +1,6 @@
 {
   "snapshot_date_a": "2026-12-31",
-  "generated_at": "2026-12-31T17:48:51.989998Z",
+  "generated_at": "2027-01-01T18:02:53.065520Z",
   "a_universe": 1860,
   "a_success": 1822,
   "a_success_rate": 0.9796,
@@ -9,12 +9,12 @@
     "A": "PASS"
   },
   "hold_validation_version": 1,
-  "near_pct": 0.01,
+  "near_pct": 0.02,
   "near_pct_resistance": 0.03,
-  "support_danger_count": 81,
+  "support_danger_count": 132,
   "resistance_danger_count": 634,
-  "expansion_count": 4,
-  "contraction_count": 35,
+  "expansion_count": 9,
+  "contraction_count": 50,
   "volume_rule": {
     "window": 20,
     "expansion_min": 1.5,
@@ -23,16 +23,16 @@
   },
   "validation": {
     "status": "PASS",
-    "checked_at": "2026-12-31T17:48:48.885630Z",
-    "details": "success rate: A 0.980; variant lists: expansion 4, contraction 35, both subsets of support danger 81; success rate: US 0.990; US spot-check skipped: US market open, rechecked after US close; US variant lists: expansion 0, contraction 8, both intact-only subsets of support danger 19",
+    "checked_at": "2027-01-01T18:02:48.644632Z",
+    "details": "success rate: A 0.980; variant lists: expansion 9, contraction 50, both subsets of support danger 132; success rate: US 0.990; US spot-check skipped: US market open, rechecked after US close; US variant lists: expansion 0, contraction 7, both intact-only subsets of support danger 40",
     "failures": []
   },
   "snapshot_date_us": "2026-12-31",
   "us_universe": 300,
   "us_success": 297,
   "us_success_rate": 0.99,
-  "us_support_danger_count": 19,
-  "us_resistance_danger_count": 106,
+  "us_support_danger_count": 40,
+  "us_resistance_danger_count": 102,
   "us_expansion_count": 0,
-  "us_contraction_count": 8
+  "us_contraction_count": 7
 }
