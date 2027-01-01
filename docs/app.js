@@ -119,7 +119,7 @@ function allZones(r) {
 
 function tabFilter(tab, danger) {
   // 三个名单的取数口径，与发布时校验的口径一致（变体名单是支撑危险名单的子集）。
-  if (danger === "resistance") return tab === "original" ? "in_resistance_danger" : null;
+  if (danger === "resistance") return (tab === "original" || tab === "new") ? "in_resistance_danger" : null;
   if (tab === "expansion") return "in_expansion_list";
   if (tab === "contraction") return "in_contraction_list";
   return "in_support_danger";
@@ -130,9 +130,9 @@ function tabFilter(tab, danger) {
 // 只数相加等于当前名单总数。完好区按新规则计：跌破区下沿的完好区不算。
 // 翻转区按托住验证规则计（2026-11-30 用户采纳）：未托住/未验证的翻转区不算。
 // 危险距离口径 2026-12-12 起支撑侧由 3% 改为 1%（两仓库同改，见 NEAR_PCT_CHANGE_20261212.md）。
-// 2026-12-12 晚更正（刘：只改支撑）：压力侧恢复 3%，支撑侧保持 1%。
+// 2026-12-12 晚更正（刘：只改支撑）：压力侧恢复 3%，支撑侧 2027-01-01 改为 2%。
 function hasFlippedSupport(r) {
-  return (r.flipped_supports || []).some((z) => z.distance <= 0.01 && z.hold_status !== "invalid" && z.hold_status !== "unverifiable");
+  return (r.flipped_supports || []).some((z) => z.distance <= 0.02 && z.hold_status !== "invalid" && z.hold_status !== "unverifiable");
 }
 
 function renderSummary() {
@@ -173,6 +173,7 @@ function renderList() {
   const marketLabel = curMarket === "A" ? "A 股" : "美股";
   const ccy = curMarket === "A" ? " 元" : " 美元";
   let rows = (DATA[curMarket] || []).filter((r) => r[key]);
+  if (curTab === "new") rows = rows.filter((r) => r.is_new_danger);
   // 美股名单只含完好支撑：发布时已过滤，这里再拦一道，翻转绝不进美股视图。
   if (curMarket === "US") rows = rows.filter((r) => !hasFlippedSupport(r));
   if (curMarket === "A" && curDanger === "support") {
@@ -186,12 +187,12 @@ function renderList() {
     if (curSupKind === "intact") rows = rows.filter((r) => !hasFlippedSupport(r));
     if (curSupKind === "flipped") rows = rows.filter((r) => hasFlippedSupport(r));
   }
-  rows.sort((a, b) => (a[distKey] ?? 9) - (b[distKey] ?? 9));
+  rows.sort((a, b) => { const cum=(r)=>(r.entry_close&&r.close!=null)?r.close/r.entry_close-1:null; const ca=cum(a),cb=cum(b); if(ca!==null&&cb!==null)return cb-ca; if(ca!==null)return -1; if(cb!==null)return 1; return (a[distKey] ?? 9) - (b[distKey] ?? 9); });
   $("listRows").innerHTML = rows.map((r) => {
     const zones = curDanger === "support"
       ? (r.supports || []).concat(r.flipped_supports || [])
       : (r.resistances || []).concat(r.flipped_resistances || []);
-    const nearPct = curDanger === "support" ? 0.01 : 0.03;
+    const nearPct = curDanger === "support" ? 0.02 : 0.03;
     const near = zones.filter((z) => z.distance <= nearPct).map(zoneText).join("");
     const showEntry = curMarket === "A" && curDanger === "support";
     const meta = [];
